@@ -20,7 +20,7 @@ RUN mkdir -p /etc/xdg/autostart \
     && if [ "$TARGETARCH" = "arm64" ]; then \
          FIJI_EXEC="/opt/Fiji/fiji-linux-arm64"; \
        else \
-         FIJI_EXEC="/opt/Fiji/fiji-linux64"; \
+         FIJI_EXEC="/opt/Fiji/fiji-linux-x64"; \
        fi \
     && printf '[Desktop Entry]\nType=Application\nName=Fiji\nExec=%s\nTerminal=false\n' "$FIJI_EXEC" \
        > /etc/xdg/autostart/fiji.desktop
