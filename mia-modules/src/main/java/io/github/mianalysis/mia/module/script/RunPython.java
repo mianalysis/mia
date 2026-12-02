@@ -314,7 +314,7 @@ public class RunPython extends Module {
                 ((CalibratedAxis) outputImg.axis(4)).setType(Axes.TIME);
                 ((CalibratedAxis) outputImg.axis(3)).setType(Axes.Z);
                 ((CalibratedAxis) outputImg.axis(2)).setType(Axes.CHANNEL);
-                                
+
                 Image outputImage = ImageFactory.createImage(outputImageName, outputImg, ImageType.IMAGEPLUS);
                 workspace.addImage(outputImage);
 
@@ -364,6 +364,11 @@ public class RunPython extends Module {
     @Override
     public Parameters updateAndGetParameters() {
         Parameters returnedParameters = new Parameters();
+
+        ((TextAreaP) parameters.getParameter(PIXI_TOML)).setLanguageExtension("yml");
+        ((TextAreaP) parameters.getParameter(MAMBA_YAML)).setLanguageExtension("yml");
+        ((TextAreaP) parameters.getParameter(PRE_INIT_SCRIPT_TEXT)).setLanguageExtension("py");
+        ((TextAreaP) parameters.getParameter(SCRIPT_TEXT)).setLanguageExtension("py");
 
         returnedParameters.add(parameters.get(INPUT_SEPARATOR));
         returnedParameters.add(parameters.get(ADD_INPUT));

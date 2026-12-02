@@ -55,7 +55,7 @@ import io.github.mianalysis.mia.object.system.Status;
 public class RunMacro extends AbstractMacroRunner {
 
 	/**
-	* 
+	*
 	*/
     public static final String INPUT_SEPARATOR = "Image input";
 
@@ -70,12 +70,12 @@ public class RunMacro extends AbstractMacroRunner {
     public static final String INPUT_IMAGE = "Input image";
 
 	/**
-	* 
+	*
 	*/
     public static final String VARIABLE_SEPARATOR = "Variables input";
 
 	/**
-	* 
+	*
 	*/
     public static final String MACRO_SEPARATOR = "Macro definition";
 
@@ -95,7 +95,7 @@ public class RunMacro extends AbstractMacroRunner {
     public static final String MACRO_FILE = "Macro file";
 
 	/**
-	* 
+	*
 	*/
     public static final String IMAGE_OUTPUT_SEPARATOR = "Image output";
 
@@ -115,7 +115,7 @@ public class RunMacro extends AbstractMacroRunner {
     public static final String OUTPUT_IMAGE = "Output image";
 
 	/**
-	* 
+	*
 	*/
     public static final String OUTPUT_SEPARATOR = "Measurement output";
 
@@ -301,6 +301,8 @@ public class RunMacro extends AbstractMacroRunner {
         Workspace workspace = null;
         Parameters returnedParameters = new Parameters();
 
+        ((TextAreaP) parameters.getParameter(MACRO_TEXT)).setLanguageExtension("ijm");
+
         returnedParameters.add(parameters.getParameter(INPUT_SEPARATOR));
         returnedParameters.add(parameters.getParameter(PROVIDE_INPUT_IMAGE));
         if ((boolean) parameters.getValue(PROVIDE_INPUT_IMAGE, workspace)) {
@@ -374,8 +376,8 @@ public class RunMacro extends AbstractMacroRunner {
     }
 
     @Override
-    public ObjMetadataRefs updateAndGetObjectMetadataRefs() {  
-	return null; 
+    public ObjMetadataRefs updateAndGetObjectMetadataRefs() {
+	return null;
     }
 
     @Override

@@ -146,7 +146,7 @@ public class ComponentFactory {
             }
 
             c.gridx++;
-            c.weightx = 1;
+            c.weightx = 1.5;
             c.anchor = GridBagConstraints.EAST;
             if (parameterComponent != null) {
                 String value = parameter.getAlternativeString();

@@ -5,6 +5,14 @@ on:
   release:
     types: [published]
 
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 'Release tag (or latest)'
+        required: true
+        default: 'latest'
+        type: string
+
 permissions:
   contents: read
   packages: write
@@ -17,12 +25,41 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Determine release version
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          INPUT_TAG: ${{ inputs.release_tag }}
+          EVENT_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "release" ]; then
+            TAG="$EVENT_TAG"
+          elif [ "$INPUT_TAG" = "latest" ]; then
+            TAG=$(gh release view --json tagName --jq .tagName)
+          else
+            TAG="$INPUT_TAG"
+          fi
+
+          VERSION="${TAG#v}"
+
+          echo "RELEASE_TAG=$TAG" >> "$GITHUB_ENV"
+          echo "MIA_VERSION=$VERSION" >> "$GITHUB_ENV"
+
+      - name: Determine MorphoLibJ version
+        run: |
+          VERSION=$(python3 -c "
+          import xml.etree.ElementTree as ET
+          root = ET.parse('pom.xml').getroot()
+          ns = {'m': 'http://maven.apache.org/POM/4.0.0'}
+          print(root.find('m:properties/m:morpholibj.version', ns).text)
+          ")
+          echo "MORPHOLIBJ_VERSION=$VERSION" >> "$GITHUB_ENV"
+
       - name: Download release assets
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           mkdir -p docker/mia
-          gh release download "$GITHUB_REF_NAME" \
+          gh release download "$RELEASE_TAG" \
             --pattern "MIA_*.jar" \
             --pattern "mia-dependencies-*.zip" \
             --dir docker/mia
@@ -40,10 +77,6 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Determine MIA version
-        run: |
-          echo "MIA_VERSION=${GITHUB_REF_NAME#v}" >> "$GITHUB_ENV"
-
       - name: Build and push
         uses: docker/build-push-action@v6
         with:
@@ -54,3 +87,4 @@ jobs:
             ghcr.io/mianalysis/mia:${{ env.MIA_VERSION }}
           build-args: |
             MIA_VERSION=${{ env.MIA_VERSION }}
+            MORPHOLIBJ_VERSION=${{ env.MORPHOLIBJ_VERSION }}

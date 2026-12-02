@@ -85,7 +85,7 @@ import io.github.mianalysis.mia.object.system.Status;
 public class OutputControl extends AbstractMacroRunner {
 
     /**
-    * 
+    *
     */
     public static final String POSTPROCESSING_SEPARATOR = "Post-processing";
 
@@ -124,7 +124,7 @@ public class OutputControl extends AbstractMacroRunner {
     public static final String MACRO_FILE = "Macro file";
 
     /**
-    * 
+    *
     */
     public static final String EXPORT_SEPARATOR = "Core export controls";
 
@@ -251,7 +251,7 @@ public class OutputControl extends AbstractMacroRunner {
     public static final String APPEND_DATETIME_MODE = "Append date/time mode";
 
     /**
-    * 
+    *
     */
     public static final String SUMMARY_SEPARATOR = "Summary sheet";
 
@@ -300,7 +300,7 @@ public class OutputControl extends AbstractMacroRunner {
     public static final String EXPORT_INDIVIDUAL_OBJECTS = "Export individual objects";
 
     /**
-    * 
+    *
     */
     public static final String MEASUREMENT_SEPARATOR = "Measurement selection";
 
@@ -603,6 +603,8 @@ public class OutputControl extends AbstractMacroRunner {
         Workspace workspace = null;
         Parameters returnedParameters = new Parameters();
 
+        ((TextAreaP) parameters.getParameter(MACRO_TEXT)).setLanguageExtension("ijm");
+
         returnedParameters.add(parameters.getParameter(POSTPROCESSING_SEPARATOR));
         returnedParameters.add(parameters.getParameter(RUN_MACRO));
         if ((boolean) parameters.getValue(RUN_MACRO, null)) {
@@ -703,8 +705,8 @@ public class OutputControl extends AbstractMacroRunner {
     }
 
     @Override
-    public ObjMetadataRefs updateAndGetObjectMetadataRefs() {  
-	return null; 
+    public ObjMetadataRefs updateAndGetObjectMetadataRefs() {
+	return null;
     }
 
     @Override
