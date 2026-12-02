@@ -250,7 +250,7 @@
         <dependency>
             <groupId>fr.inra.ijpb</groupId>
             <artifactId>MorphoLibJ_</artifactId>
-            <version>1.6.5</version>
+            <version>${morpholibj.version}</version>
             <scope>${scp}</scope>
         </dependency>
 

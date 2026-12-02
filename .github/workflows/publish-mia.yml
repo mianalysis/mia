@@ -44,6 +44,16 @@ jobs:
           echo "RELEASE_TAG=$TAG" >> "$GITHUB_ENV"
           echo "MIA_VERSION=$VERSION" >> "$GITHUB_ENV"
 
+      - name: Determine MorphoLibJ version
+        run: |
+          VERSION=$(python3 -c "
+          import xml.etree.ElementTree as ET
+          root = ET.parse('pom.xml').getroot()
+          ns = {'m': 'http://maven.apache.org/POM/4.0.0'}
+          print(root.find('m:properties/m:morpholibj.version', ns).text)
+          ")
+          echo "MORPHOLIBJ_VERSION=$VERSION" >> "$GITHUB_ENV"
+
       - name: Download release assets
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -77,3 +87,4 @@ jobs:
             ghcr.io/mianalysis/mia:${{ env.MIA_VERSION }}
           build-args: |
             MIA_VERSION=${{ env.MIA_VERSION }}
+            MORPHOLIBJ_VERSION=${{ env.MORPHOLIBJ_VERSION }}

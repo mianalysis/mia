@@ -95,6 +95,7 @@
 	    <scijava.jvm.version>21</scijava.jvm.version>
 	    <scijava.jvm.build.version>[21,)</scijava.jvm.build.version>
 
+		<morpholibj.version>1.6.5</morpholibj.version>
         <protobuf.version>3.2.0</protobuf.version>
         <tensorflow.version>1.15.0</tensorflow.version>
         <jna.version>5.11.0</jna.version>
