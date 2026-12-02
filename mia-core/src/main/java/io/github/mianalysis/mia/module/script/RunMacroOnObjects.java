@@ -68,7 +68,7 @@ import io.github.mianalysis.mia.object.system.Status;
 public class RunMacroOnObjects extends AbstractMacroRunner {
 
     /**
-    * 
+    *
     */
     public static final String INPUT_SEPARATOR = "Image and object input";
 
@@ -100,12 +100,12 @@ public class RunMacroOnObjects extends AbstractMacroRunner {
     public static final String UPDATE_INPUT_IMAGE = "Update image after each run";
 
     /**
-    * 
+    *
     */
     public static final String VARIABLE_SEPARATOR = "Variables input";
 
     /**
-    * 
+    *
     */
     public static final String MACRO_SEPARATOR = "Macro definition";
 
@@ -135,7 +135,7 @@ public class RunMacroOnObjects extends AbstractMacroRunner {
     public static final String MACRO_FILE = "Macro file";
 
     /**
-    * 
+    *
     */
     public static final String OUTPUT_SEPARATOR = "Measurement output";
 
@@ -337,6 +337,8 @@ public class RunMacroOnObjects extends AbstractMacroRunner {
     public Parameters updateAndGetParameters() {
         Workspace workspace = null;
         Parameters returnedParameters = new Parameters();
+
+        ((TextAreaP) parameters.getParameter(MACRO_TEXT)).setLanguageExtension("ijm");
 
         returnedParameters.add(parameters.getParameter(INPUT_SEPARATOR));
         returnedParameters.add(parameters.getParameter(INPUT_OBJECTS));

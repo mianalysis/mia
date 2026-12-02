@@ -15,6 +15,7 @@ public class TextAreaP extends TextType {
     private boolean editable = false;
     private ParameterControl control = null;
     private int controlHeight = 250;
+    private String languageExtension = "";
 
     public TextAreaP(String name, Module module, boolean editable) {
         super(name, module);
@@ -110,6 +111,14 @@ public class TextAreaP extends TextType {
 
     public void setEditable(boolean editable) {
         this.editable = editable;
+    }
+
+    public void setLanguageExtension(String languageExtension) {
+        this.languageExtension = languageExtension;
+    }
+
+    public String getLanguageExtension() {
+        return languageExtension;
     }
 
     @Override

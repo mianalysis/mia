@@ -81,8 +81,8 @@ import io.github.mianalysis.mia.process.exceptions.IntegerOverflowException;
 public class RunScript extends GeneralOutputter {
 
     /**
-    * 
-    */
+     *
+     */
     public static final String SCRIPT_SEPARATOR = "Script definition";
 
     /**
@@ -118,7 +118,8 @@ public class RunScript extends GeneralOutputter {
     public static final String PARAMETER_NAME = "Parameter name";
     public static final String PARAMETER_TYPE = "Parameter type";
     public static final String PARAMETER_CHECKBOX = "Parameter checkbox";
-    public static final String PARAMETER_NUMERIC_VALUE = "Parameter numeric value";
+    public static final String PARAMETER_NUMERIC_VALUE =
+        "Parameter numeric value";
     public static final String PARAMETER_TEXT_VALUE = "Parameter text value";
     public static final String ADD_PARAMETER = "Add parameter";
 
@@ -132,17 +133,15 @@ public class RunScript extends GeneralOutputter {
     public static final String SCRIPT_FILE = "Script file";
 
     /**
-    * 
-    */
+     *
+     */
     public static final String IMAGE_OUTPUT_SEPARATOR = "Script outputs";
-    
 
     public interface ScriptModes {
         String SCRIPT_FILE = "Script file";
         String SCRIPT_TEXT = "Script text";
 
         String[] ALL = new String[] { SCRIPT_FILE, SCRIPT_TEXT };
-
     }
 
     public interface ScriptLanguages {
@@ -154,8 +153,15 @@ public class RunScript extends GeneralOutputter {
         String BEANSHELL = "Beanshell";
         String IMAGEJ1 = "ImageJ 1.x macro";
 
-        String[] ALL = new String[] { BEANSHELL, CLOJURE, GROOVY, IMAGEJ1, JAVASCRIPT, JRUBY, JYTHON };
-
+        String[] ALL = new String[] {
+            BEANSHELL,
+            CLOJURE,
+            GROOVY,
+            IMAGEJ1,
+            JAVASCRIPT,
+            JRUBY,
+            JYTHON,
+        };
     }
 
     public interface ParameterTypes {
@@ -164,7 +170,6 @@ public class RunScript extends GeneralOutputter {
         String TEXT = "Text";
 
         String[] ALL = new String[] { BOOLEAN, NUMBER, TEXT };
-
     }
 
     public RunScript(Modules modules) {
@@ -189,7 +194,6 @@ public class RunScript extends GeneralOutputter {
     @Override
     public String getDescription() {
         return "Run Fiji-compatible scripts directly within a MIA workflow.  These can be used to perform advanced actions, such as making measurements that aren't explicitly supported in MIA or running additional plugins.  Each script has access to the current workspace, thus providing a route to interact with and specify new images and objects.  Scripts also have access to this module, which in turn can be used to access all modules in the current workflow.  Scripts are run once per workflow execution.";
-
     }
 
     public static String getLanguageExtension(String language) {
@@ -211,7 +215,6 @@ public class RunScript extends GeneralOutputter {
         }
 
         return null;
-
     }
 
     /**
@@ -221,51 +224,89 @@ public class RunScript extends GeneralOutputter {
     public static String redirectImports(String scriptText, String extension) {
         HashMap<String, String> movedClasses = new HashMap<>();
 
-        movedClasses.put("io.github.sjcross.sjcommon.exceptions.PointOutOfRangeException",
-                PointOutOfRangeException.class.getName());
-        movedClasses.put("io.github.sjcross.sjcommon.object.volume.PointOutOfRangeException",                          
-                PointOutOfRangeException.class.getName());
-        movedClasses.put("io.github.sjcross.common.object.volume.PointOutOfRangeException",                          
-                PointOutOfRangeException.class.getName());
+        movedClasses.put(
+            "io.github.sjcross.sjcommon.exceptions.PointOutOfRangeException",
+            PointOutOfRangeException.class.getName()
+        );
+        movedClasses.put(
+            "io.github.sjcross.sjcommon.object.volume.PointOutOfRangeException",
+            PointOutOfRangeException.class.getName()
+        );
+        movedClasses.put(
+            "io.github.sjcross.common.object.volume.PointOutOfRangeException",
+            PointOutOfRangeException.class.getName()
+        );
 
-        movedClasses.put("io.github.sjcross.sjcommon.exceptions.IntegerOverflowException",
-                IntegerOverflowException.class.getName());
-        movedClasses.put("io.github.sjcross.common.exceptions.IntegerOverflowException",
-                IntegerOverflowException.class.getName());
+        movedClasses.put(
+            "io.github.sjcross.sjcommon.exceptions.IntegerOverflowException",
+            IntegerOverflowException.class.getName()
+        );
+        movedClasses.put(
+            "io.github.sjcross.common.exceptions.IntegerOverflowException",
+            IntegerOverflowException.class.getName()
+        );
 
-        movedClasses.put("io.github.sjcross.sjcommon.object.volume.SpatCal", SpatCal.class.getName());
-        movedClasses.put("io.github.sjcross.common.object.volume.SpatCal", SpatCal.class.getName());
+        movedClasses.put(
+            "io.github.sjcross.sjcommon.object.volume.SpatCal",
+            SpatCal.class.getName()
+        );
+        movedClasses.put(
+            "io.github.sjcross.common.object.volume.SpatCal",
+            SpatCal.class.getName()
+        );
 
-        movedClasses.put("io.github.sjcross.sjcommon.object.volume.VolumeType", VolumeType.class.getName());
-        movedClasses.put("io.github.sjcross.common.object.volume.VolumeType", VolumeType.class.getName());
-        
-        movedClasses.put("io.github.mianalysis.mia.object.Image", Image.class.getName());
-        
-        movedClasses.put("io.github.sjcross.common.object.Point", Point.class.getName());
-        
-        movedClasses.put("io.github.mianalysis.mia.object.Measurement", Measurement.class.getName());
+        movedClasses.put(
+            "io.github.sjcross.sjcommon.object.volume.VolumeType",
+            VolumeType.class.getName()
+        );
+        movedClasses.put(
+            "io.github.sjcross.common.object.volume.VolumeType",
+            VolumeType.class.getName()
+        );
+
+        movedClasses.put(
+            "io.github.mianalysis.mia.object.Image",
+            Image.class.getName()
+        );
+
+        movedClasses.put(
+            "io.github.sjcross.common.object.Point",
+            Point.class.getName()
+        );
+
+        movedClasses.put(
+            "io.github.mianalysis.mia.object.Measurement",
+            Measurement.class.getName()
+        );
 
         for (String oldLocation : movedClasses.keySet()) {
             String newLocation = movedClasses.get(oldLocation);
 
             if (extension.equals("py")) {
                 int oldIdx = oldLocation.lastIndexOf(".");
-                oldLocation = oldLocation.substring(0, oldIdx) + " import " + oldLocation.substring(oldIdx + 1);
+                oldLocation =
+                    oldLocation.substring(0, oldIdx) +
+                    " import " +
+                    oldLocation.substring(oldIdx + 1);
 
                 int newIdx = newLocation.lastIndexOf(".");
-                newLocation = newLocation.substring(0, newIdx) + " import " + newLocation.substring(newIdx + 1);
+                newLocation =
+                    newLocation.substring(0, newIdx) +
+                    " import " +
+                    newLocation.substring(newIdx + 1);
             }
 
-            if (scriptText.contains(oldLocation))
-                scriptText = scriptText.replace(oldLocation, newLocation);
-
+            if (scriptText.contains(oldLocation)) scriptText =
+                scriptText.replace(oldLocation, newLocation);
         }
 
         return scriptText;
-
     }
 
-    public static String insertParameterValues(String string, LinkedHashMap<Integer, Parameters> inputParameters) {
+    public static String insertParameterValues(
+        String string,
+        LinkedHashMap<Integer, Parameters> inputParameters
+    ) {
         Pattern pattern = Pattern.compile("P\\{([\\w]+)}");
         Matcher matcher = pattern.matcher(string);
 
@@ -274,29 +315,42 @@ public class RunScript extends GeneralOutputter {
             String variableName = matcher.group(1);
 
             for (Parameters inputParameterSet : inputParameters.values()) {
-                if (inputParameterSet.getValue(PARAMETER_NAME, null).equals(variableName)) {
+                if (
+                    inputParameterSet
+                        .getValue(PARAMETER_NAME, null)
+                        .equals(variableName)
+                ) {
                     String value = "";
-                    switch ((String) inputParameterSet.getValue(PARAMETER_TYPE, null)) {
+                    switch (
+                        (String) inputParameterSet.getValue(
+                            PARAMETER_TYPE,
+                            null
+                        )
+                    ) {
                         case ParameterTypes.BOOLEAN:
-                            value = inputParameterSet.getValue(PARAMETER_CHECKBOX, null).toString();
+                            value = inputParameterSet
+                                .getValue(PARAMETER_CHECKBOX, null)
+                                .toString();
                             break;
                         case ParameterTypes.NUMBER:
-                            value = inputParameterSet.getValue(PARAMETER_NUMERIC_VALUE, null).toString();
+                            value = inputParameterSet
+                                .getValue(PARAMETER_NUMERIC_VALUE, null)
+                                .toString();
                             break;
                         case ParameterTypes.TEXT:
-                            value = inputParameterSet.getValue(PARAMETER_TEXT_VALUE, null).toString();
+                            value = inputParameterSet
+                                .getValue(PARAMETER_TEXT_VALUE, null)
+                                .toString();
                             break;
                     }
 
                     string = string.replace(fullName, value);
                     break;
-
                 }
             }
         }
 
         return string;
-
     }
 
     @Override
@@ -306,7 +360,8 @@ public class RunScript extends GeneralOutputter {
         String scriptText = parameters.getValue(SCRIPT_TEXT, workspace);
         String scriptLanguage = parameters.getValue(SCRIPT_LANGUAGE, workspace);
         String scriptFile = parameters.getValue(SCRIPT_FILE, workspace);
-        LinkedHashMap<Integer, Parameters> inputParameters = parameters.getValue(ADD_PARAMETER, workspace);
+        LinkedHashMap<Integer, Parameters> inputParameters =
+            parameters.getValue(ADD_PARAMETER, workspace);
 
         Map<String, Object> scriptParameters = new HashMap<>();
         String extension = "";
@@ -314,7 +369,10 @@ public class RunScript extends GeneralOutputter {
             case ScriptModes.SCRIPT_FILE:
                 extension = FilenameUtils.getExtension(scriptFile);
                 try {
-                    scriptText = new String(Files.readAllBytes(Paths.get(scriptFile)), StandardCharsets.UTF_8);
+                    scriptText = new String(
+                        Files.readAllBytes(Paths.get(scriptFile)),
+                        StandardCharsets.UTF_8
+                    );
                 } catch (IOException e1) {
                     e1.printStackTrace();
                     return Status.FAIL;
@@ -327,35 +385,64 @@ public class RunScript extends GeneralOutputter {
                 break;
         }
 
-        if (scriptText.contains("@ io.github.mianalysis.mia.object.Workspace workspace"))
-            scriptParameters.put("workspace", workspace);
+        if (
+            scriptText.contains(
+                "@ io.github.mianalysis.mia.object.Workspace workspace"
+            )
+        ) scriptParameters.put("workspace", workspace);
 
-        if (scriptText.contains("@ io.github.mianalysis.mia.module.Module thisModule"))
-            scriptParameters.put("thisModule", this);
+        if (
+            scriptText.contains(
+                "@ io.github.mianalysis.mia.module.Module thisModule"
+            )
+        ) scriptParameters.put("thisModule", this);
 
         for (Parameters inputParameterSet : inputParameters.values()) {
-            String parameterName = inputParameterSet.getValue(PARAMETER_NAME, workspace);
-            String parameterType = inputParameterSet.getValue(PARAMETER_TYPE, workspace);
+            String parameterName = inputParameterSet.getValue(
+                PARAMETER_NAME,
+                workspace
+            );
+            String parameterType = inputParameterSet.getValue(
+                PARAMETER_TYPE,
+                workspace
+            );
 
             String classNameString = "";
             switch (parameterType) {
                 case ParameterTypes.BOOLEAN:
                     classNameString = "#@ Boolean " + parameterName;
-                    scriptParameters.put(parameterName, inputParameterSet.getValue(PARAMETER_CHECKBOX, workspace));
+                    scriptParameters.put(
+                        parameterName,
+                        inputParameterSet.getValue(
+                            PARAMETER_CHECKBOX,
+                            workspace
+                        )
+                    );
                     break;
                 case ParameterTypes.NUMBER:
                     classNameString = "#@ Double " + parameterName;
-                    scriptParameters.put(parameterName, inputParameterSet.getValue(PARAMETER_NUMERIC_VALUE, workspace));
+                    scriptParameters.put(
+                        parameterName,
+                        inputParameterSet.getValue(
+                            PARAMETER_NUMERIC_VALUE,
+                            workspace
+                        )
+                    );
                     break;
                 case ParameterTypes.TEXT:
                     classNameString = "#@ String " + parameterName;
-                    scriptParameters.put(parameterName, inputParameterSet.getValue(PARAMETER_TEXT_VALUE, workspace));
+                    scriptParameters.put(
+                        parameterName,
+                        inputParameterSet.getValue(
+                            PARAMETER_TEXT_VALUE,
+                            workspace
+                        )
+                    );
                     break;
             }
 
-            if (!scriptText.contains(classNameString))
-                scriptText = classNameString + "\n" + scriptText;
-
+            if (!scriptText.contains(classNameString)) scriptText =
+                classNameString + "\n" + scriptText;
         }
 
         // Resolving moved files
@@ -363,49 +450,103 @@ public class RunScript extends GeneralOutputter {
 
         // Running script
         try {
-            ScriptModule scriptModule = MIA.getScriptService().run("." + extension, scriptText, false, scriptParameters)
-                    .get();
+            ScriptModule scriptModule = MIA.getScriptService()
+                .run("." + extension, scriptText, false, scriptParameters)
+                .get();
         } catch (Exception e) {
             MIA.log.writeError(e);
         }
 
         // Displaying output images/objects
         if (showOutput) {
-            LinkedHashMap<Integer, Parameters> parameterCollections = parameters.getValue(ADD_OUTPUT, workspace);
+            LinkedHashMap<Integer, Parameters> parameterCollections =
+                parameters.getValue(ADD_OUTPUT, workspace);
             for (Parameters parameterCollection : parameterCollections.values()) {
-                String outputType = parameterCollection.getValue(OUTPUT_TYPE, workspace);
+                String outputType = parameterCollection.getValue(
+                    OUTPUT_TYPE,
+                    workspace
+                );
                 switch (outputType) {
                     case OutputTypes.IMAGE:
-                        workspace.getImage(parameterCollection.getValue(OUTPUT_IMAGE, workspace)).show();
+                        workspace
+                            .getImage(
+                                parameterCollection.getValue(
+                                    OUTPUT_IMAGE,
+                                    workspace
+                                )
+                            )
+                            .show();
                         break;
                     case OutputTypes.IMAGE_MEASUREMENT:
-                        workspace.getImage(parameterCollection.getValue(ASSOCIATED_IMAGE, workspace))
-                                .showMeasurements(this);
+                        workspace
+                            .getImage(
+                                parameterCollection.getValue(
+                                    ASSOCIATED_IMAGE,
+                                    workspace
+                                )
+                            )
+                            .showMeasurements(this);
                         break;
                     case OutputTypes.METADATA:
                         workspace.showMetadata(this);
                         break;
                     case OutputTypes.OBJECTS:
-                        if (workspace.getObjects(parameterCollection.getValue(OUTPUT_OBJECTS, workspace)) != null)
-                            workspace.getObjects(parameterCollection.getValue(OUTPUT_OBJECTS, workspace))
-                                    .convertToImageIDColours().show(false);
+                        if (
+                            workspace.getObjects(
+                                parameterCollection.getValue(
+                                    OUTPUT_OBJECTS,
+                                    workspace
+                                )
+                            ) != null
+                        ) workspace
+                            .getObjects(
+                                parameterCollection.getValue(
+                                    OUTPUT_OBJECTS,
+                                    workspace
+                                )
+                            )
+                            .convertToImageIDColours()
+                            .show(false);
                         break;
                     case OutputTypes.OBJECT_MEASUREMENT:
-                        if (workspace.getObjects(parameterCollection.getValue(ASSOCIATED_OBJECTS, workspace)) != null)
-                            workspace.getObjects(parameterCollection.getValue(ASSOCIATED_OBJECTS, workspace))
-                                    .showMeasurements(this, modules);
+                        if (
+                            workspace.getObjects(
+                                parameterCollection.getValue(
+                                    ASSOCIATED_OBJECTS,
+                                    workspace
+                                )
+                            ) != null
+                        ) workspace
+                            .getObjects(
+                                parameterCollection.getValue(
+                                    ASSOCIATED_OBJECTS,
+                                    workspace
+                                )
+                            )
+                            .showMeasurements(this, modules);
                         break;
                     case OutputTypes.OBJECT_METADATA_ITEM:
-                        if (workspace.getObjects(parameterCollection.getValue(ASSOCIATED_OBJECTS, workspace)) != null)
-                            workspace.getObjects(parameterCollection.getValue(ASSOCIATED_OBJECTS, workspace))
-                                    .showMetadata(this, modules);
+                        if (
+                            workspace.getObjects(
+                                parameterCollection.getValue(
+                                    ASSOCIATED_OBJECTS,
+                                    workspace
+                                )
+                            ) != null
+                        ) workspace
+                            .getObjects(
+                                parameterCollection.getValue(
+                                    ASSOCIATED_OBJECTS,
+                                    workspace
+                                )
+                            )
+                            .showMetadata(this, modules);
                         break;
                 }
             }
         }
 
         return Status.PASS;
-
     }
 
     @Override
@@ -413,27 +554,59 @@ public class RunScript extends GeneralOutputter {
         super.initialiseParameters();
 
         parameters.add(new SeparatorP(SCRIPT_SEPARATOR, this));
-        parameters.add(new ChoiceP(SCRIPT_MODE, this, ScriptModes.SCRIPT_TEXT, ScriptModes.ALL));
-        parameters.add(new ChoiceP(SCRIPT_LANGUAGE, this, ScriptLanguages.IMAGEJ1, ScriptLanguages.ALL));
-        parameters.add(new TextAreaP(SCRIPT_TEXT, this,
+        parameters.add(
+            new ChoiceP(
+                SCRIPT_MODE,
+                this,
+                ScriptModes.SCRIPT_TEXT,
+                ScriptModes.ALL
+            )
+        );
+        parameters.add(
+            new ChoiceP(
+                SCRIPT_LANGUAGE,
+                this,
+                ScriptLanguages.IMAGEJ1,
+                ScriptLanguages.ALL
+            )
+        );
+        parameters.add(
+            new TextAreaP(
+                SCRIPT_TEXT,
+                this,
                 "// The following two parameters will provide references to the workspace and current module.\n#@ io.github.mianalysis.mia.object.Workspace workspace\n#@ io.github.mianalysis.mia.module.Module thisModule\n\nimport io.github.mianalysis.mia.MIA",
-                true));
+                true
+            )
+        );
         parameters.add(new FilePathP(SCRIPT_FILE, this));
 
         Parameters variableCollection = new Parameters();
-        variableCollection.add(new ChoiceP(PARAMETER_TYPE, this, ParameterTypes.TEXT, ParameterTypes.ALL));
+        variableCollection.add(
+            new ChoiceP(
+                PARAMETER_TYPE,
+                this,
+                ParameterTypes.TEXT,
+                ParameterTypes.ALL
+            )
+        );
         variableCollection.add(new StringP(PARAMETER_NAME, this));
         variableCollection.add(new BooleanP(PARAMETER_CHECKBOX, this, true));
         variableCollection.add(new DoubleP(PARAMETER_NUMERIC_VALUE, this, 0d));
         variableCollection.add(new StringP(PARAMETER_TEXT_VALUE, this));
 
         parameters.add(new SeparatorP(PARAMETER_SEPARATOR, this));
-        parameters.add(new ParameterGroup(ADD_PARAMETER, this, variableCollection, getParameterUpdaterAndGetter()));
+        parameters.add(
+            new ParameterGroup(
+                ADD_PARAMETER,
+                this,
+                variableCollection,
+                getParameterUpdaterAndGetter()
+            )
+        );
 
         parameters.add(new SeparatorP(IMAGE_OUTPUT_SEPARATOR, this));
 
         addParameterDescriptions();
-
     }
 
     @Override
@@ -448,8 +621,28 @@ public class RunScript extends GeneralOutputter {
                 returnedParameters.add(parameters.getParameter(SCRIPT_FILE));
                 break;
             case ScriptModes.SCRIPT_TEXT:
-                returnedParameters.add(parameters.getParameter(SCRIPT_LANGUAGE));
+                returnedParameters.add(
+                    parameters.getParameter(SCRIPT_LANGUAGE)
+                );
                 returnedParameters.add(parameters.getParameter(SCRIPT_TEXT));
+                break;
+        }
+
+        String scriptMode = parameters.getValue(SCRIPT_MODE, workspace);
+        String scriptLanguage = parameters.getValue(SCRIPT_LANGUAGE, workspace);
+        String scriptFile = parameters.getValue(SCRIPT_FILE, workspace);
+        TextAreaP textAreaP = parameters.getParameter(SCRIPT_TEXT);
+
+        switch (scriptMode) {
+            case ScriptModes.SCRIPT_FILE:
+                textAreaP.setLanguageExtension(
+                    FilenameUtils.getExtension(scriptFile)
+                );
+                break;
+            case ScriptModes.SCRIPT_TEXT:
+                textAreaP.setLanguageExtension(
+                    getLanguageExtension(scriptLanguage)
+                );
                 break;
         }
 
@@ -460,7 +653,6 @@ public class RunScript extends GeneralOutputter {
         returnedParameters.addAll(super.updateAndGetParameters());
 
         return returnedParameters;
-
     }
 
     @Override
@@ -468,28 +660,47 @@ public class RunScript extends GeneralOutputter {
         Workspace workspace = null;
         ImageMeasurementRefs returnedRefs = new ImageMeasurementRefs();
 
-        ParameterGroup inputParameterGroup = parameters.getParameter(ADD_PARAMETER);
-        LinkedHashMap<Integer, Parameters> inputParameters = inputParameterGroup.getCollections(true);
+        ParameterGroup inputParameterGroup = parameters.getParameter(
+            ADD_PARAMETER
+        );
+        LinkedHashMap<Integer, Parameters> inputParameters =
+            inputParameterGroup.getCollections(true);
 
         ParameterGroup group = parameters.getParameter(ADD_OUTPUT);
-        LinkedHashMap<Integer, Parameters> collections = group.getCollections(true);
+        LinkedHashMap<Integer, Parameters> collections = group.getCollections(
+            true
+        );
 
         for (Parameters collection : collections.values()) {
-            if (collection.getValue(OUTPUT_TYPE, workspace).equals(OutputTypes.IMAGE_MEASUREMENT)) {
-                String imageName = collection.getValue(ASSOCIATED_IMAGE, workspace);
-                String measurementName = collection.getValue(MEASUREMENT_NAME, workspace);
+            if (
+                collection
+                    .getValue(OUTPUT_TYPE, workspace)
+                    .equals(OutputTypes.IMAGE_MEASUREMENT)
+            ) {
+                String imageName = collection.getValue(
+                    ASSOCIATED_IMAGE,
+                    workspace
+                );
+                String measurementName = collection.getValue(
+                    MEASUREMENT_NAME,
+                    workspace
+                );
 
                 imageName = insertParameterValues(imageName, inputParameters);
-                measurementName = insertParameterValues(measurementName, inputParameters);
+                measurementName = insertParameterValues(
+                    measurementName,
+                    inputParameters
+                );
 
-                ImageMeasurementRef ref = imageMeasurementRefs.getOrPut(measurementName);
+                ImageMeasurementRef ref = imageMeasurementRefs.getOrPut(
+                    measurementName
+                );
                 ref.setImageName(imageName);
                 returnedRefs.add(ref);
             }
         }
 
         return returnedRefs;
-
     }
 
     @Override
@@ -497,28 +708,50 @@ public class RunScript extends GeneralOutputter {
         Workspace workspace = null;
         ObjMeasurementRefs returnedRefs = new ObjMeasurementRefs();
 
-        ParameterGroup inputParameterGroup = parameters.getParameter(ADD_PARAMETER);
-        LinkedHashMap<Integer, Parameters> inputParameters = inputParameterGroup.getCollections(true);
+        ParameterGroup inputParameterGroup = parameters.getParameter(
+            ADD_PARAMETER
+        );
+        LinkedHashMap<Integer, Parameters> inputParameters =
+            inputParameterGroup.getCollections(true);
 
         ParameterGroup group = parameters.getParameter(ADD_OUTPUT);
-        LinkedHashMap<Integer, Parameters> collections = group.getCollections(true);
+        LinkedHashMap<Integer, Parameters> collections = group.getCollections(
+            true
+        );
 
         for (Parameters collection : collections.values()) {
-            if (collection.getValue(OUTPUT_TYPE, workspace).equals(OutputTypes.OBJECT_MEASUREMENT)) {
-                String objectsName = collection.getValue(ASSOCIATED_OBJECTS, workspace);
-                String measurementName = collection.getValue(MEASUREMENT_NAME, workspace);
+            if (
+                collection
+                    .getValue(OUTPUT_TYPE, workspace)
+                    .equals(OutputTypes.OBJECT_MEASUREMENT)
+            ) {
+                String objectsName = collection.getValue(
+                    ASSOCIATED_OBJECTS,
+                    workspace
+                );
+                String measurementName = collection.getValue(
+                    MEASUREMENT_NAME,
+                    workspace
+                );
 
-                objectsName = insertParameterValues(objectsName, inputParameters);
-                measurementName = insertParameterValues(measurementName, inputParameters);
+                objectsName = insertParameterValues(
+                    objectsName,
+                    inputParameters
+                );
+                measurementName = insertParameterValues(
+                    measurementName,
+                    inputParameters
+                );
 
-                ObjMeasurementRef ref = objectMeasurementRefs.getOrPut(measurementName);
+                ObjMeasurementRef ref = objectMeasurementRefs.getOrPut(
+                    measurementName
+                );
                 ref.setObjectsName(objectsName);
                 returnedRefs.add(ref);
             }
         }
 
         return returnedRefs;
-
     }
 
     @Override
@@ -526,19 +759,40 @@ public class RunScript extends GeneralOutputter {
         Workspace workspace = null;
         ObjMetadataRefs returnedRefs = new ObjMetadataRefs();
 
-        ParameterGroup inputParameterGroup = parameters.getParameter(ADD_PARAMETER);
-        LinkedHashMap<Integer, Parameters> inputParameters = inputParameterGroup.getCollections(true);
+        ParameterGroup inputParameterGroup = parameters.getParameter(
+            ADD_PARAMETER
+        );
+        LinkedHashMap<Integer, Parameters> inputParameters =
+            inputParameterGroup.getCollections(true);
 
         ParameterGroup group = parameters.getParameter(ADD_OUTPUT);
-        LinkedHashMap<Integer, Parameters> collections = group.getCollections(true);
+        LinkedHashMap<Integer, Parameters> collections = group.getCollections(
+            true
+        );
 
         for (Parameters collection : collections.values()) {
-            if (collection.getValue(OUTPUT_TYPE, workspace).equals(OutputTypes.OBJECT_METADATA_ITEM)) {
-                String objectsName = collection.getValue(ASSOCIATED_OBJECTS, workspace);
-                String metadataName = collection.getValue(OBJECT_METADATA_NAME, workspace);
+            if (
+                collection
+                    .getValue(OUTPUT_TYPE, workspace)
+                    .equals(OutputTypes.OBJECT_METADATA_ITEM)
+            ) {
+                String objectsName = collection.getValue(
+                    ASSOCIATED_OBJECTS,
+                    workspace
+                );
+                String metadataName = collection.getValue(
+                    OBJECT_METADATA_NAME,
+                    workspace
+                );
 
-                objectsName = insertParameterValues(objectsName, inputParameters);
-                metadataName = insertParameterValues(metadataName, inputParameters);
+                objectsName = insertParameterValues(
+                    objectsName,
+                    inputParameters
+                );
+                metadataName = insertParameterValues(
+                    metadataName,
+                    inputParameters
+                );
 
                 ObjMetadataRef ref = objectMetadataRefs.getOrPut(metadataName);
                 ref.setObjectsName(objectsName);
@@ -547,7 +801,6 @@ public class RunScript extends GeneralOutputter {
         }
 
         return returnedRefs;
-
     }
 
     @Override
@@ -555,17 +808,32 @@ public class RunScript extends GeneralOutputter {
         Workspace workspace = null;
         MetadataRefs returnedRefs = new MetadataRefs();
 
-        ParameterGroup inputParameterGroup = parameters.getParameter(ADD_PARAMETER);
-        LinkedHashMap<Integer, Parameters> inputParameters = inputParameterGroup.getCollections(true);
+        ParameterGroup inputParameterGroup = parameters.getParameter(
+            ADD_PARAMETER
+        );
+        LinkedHashMap<Integer, Parameters> inputParameters =
+            inputParameterGroup.getCollections(true);
 
         ParameterGroup group = parameters.getParameter(ADD_OUTPUT);
-        LinkedHashMap<Integer, Parameters> collections = group.getCollections(true);
+        LinkedHashMap<Integer, Parameters> collections = group.getCollections(
+            true
+        );
 
         for (Parameters collection : collections.values()) {
-            if (collection.getValue(OUTPUT_TYPE, workspace).equals(OutputTypes.METADATA)) {
-                String metadataName = collection.getValue(METADATA_NAME, workspace);
+            if (
+                collection
+                    .getValue(OUTPUT_TYPE, workspace)
+                    .equals(OutputTypes.METADATA)
+            ) {
+                String metadataName = collection.getValue(
+                    METADATA_NAME,
+                    workspace
+                );
 
-                metadataName = insertParameterValues(metadataName, inputParameters);
+                metadataName = insertParameterValues(
+                    metadataName,
+                    inputParameters
+                );
 
                 MetadataRef ref = metadataRefs.getOrPut(metadataName);
                 returnedRefs.add(ref);
@@ -573,7 +841,6 @@ public class RunScript extends GeneralOutputter {
         }
 
         return returnedRefs;
-
     }
 
     @Override
@@ -581,29 +848,48 @@ public class RunScript extends GeneralOutputter {
         Workspace workspace = null;
         ParentChildRefs returnedRefs = new ParentChildRefs();
 
-        ParameterGroup inputParameterGroup = parameters.getParameter(ADD_PARAMETER);
-        LinkedHashMap<Integer, Parameters> inputParameters = inputParameterGroup.getCollections(true);
+        ParameterGroup inputParameterGroup = parameters.getParameter(
+            ADD_PARAMETER
+        );
+        LinkedHashMap<Integer, Parameters> inputParameters =
+            inputParameterGroup.getCollections(true);
 
         ParameterGroup group = parameters.getParameter(ADD_OUTPUT);
-        LinkedHashMap<Integer, Parameters> collections = group.getCollections(true);
+        LinkedHashMap<Integer, Parameters> collections = group.getCollections(
+            true
+        );
 
         for (Parameters collection : collections.values()) {
             switch ((String) collection.getValue(OUTPUT_TYPE, workspace)) {
                 case OutputTypes.PARENT_CHILD:
-                    String parentsName = collection.getValue(PARENT_NAME, workspace);
-                    String childrenName = collection.getValue(CHILDREN_NAME, workspace);
+                    String parentsName = collection.getValue(
+                        PARENT_NAME,
+                        workspace
+                    );
+                    String childrenName = collection.getValue(
+                        CHILDREN_NAME,
+                        workspace
+                    );
 
-                    parentsName = insertParameterValues(parentsName, inputParameters);
-                    childrenName = insertParameterValues(childrenName, inputParameters);
+                    parentsName = insertParameterValues(
+                        parentsName,
+                        inputParameters
+                    );
+                    childrenName = insertParameterValues(
+                        childrenName,
+                        inputParameters
+                    );
 
-                    ParentChildRef ref = parentChildRefs.getOrPut(parentsName, childrenName);
+                    ParentChildRef ref = parentChildRefs.getOrPut(
+                        parentsName,
+                        childrenName
+                    );
                     returnedRefs.add(ref);
                     break;
             }
         }
 
         return returnedRefs;
-
     }
 
     @Override
@@ -611,29 +897,48 @@ public class RunScript extends GeneralOutputter {
         Workspace workspace = null;
         PartnerRefs returnedRefs = new PartnerRefs();
 
-        ParameterGroup inputParameterGroup = parameters.getParameter(ADD_PARAMETER);
-        LinkedHashMap<Integer, Parameters> inputParameters = inputParameterGroup.getCollections(true);
+        ParameterGroup inputParameterGroup = parameters.getParameter(
+            ADD_PARAMETER
+        );
+        LinkedHashMap<Integer, Parameters> inputParameters =
+            inputParameterGroup.getCollections(true);
 
         ParameterGroup group = parameters.getParameter(ADD_OUTPUT);
-        LinkedHashMap<Integer, Parameters> collections = group.getCollections(true);
+        LinkedHashMap<Integer, Parameters> collections = group.getCollections(
+            true
+        );
 
         for (Parameters collection : collections.values()) {
             switch ((String) collection.getValue(OUTPUT_TYPE, workspace)) {
                 case OutputTypes.PARTNERS:
-                    String partnersName1 = collection.getValue(PARTNERS_NAME_1, workspace);
-                    String partnersName2 = collection.getValue(PARTNERS_NAME_2, workspace);
+                    String partnersName1 = collection.getValue(
+                        PARTNERS_NAME_1,
+                        workspace
+                    );
+                    String partnersName2 = collection.getValue(
+                        PARTNERS_NAME_2,
+                        workspace
+                    );
 
-                    partnersName1 = insertParameterValues(partnersName1, inputParameters);
-                    partnersName2 = insertParameterValues(partnersName2, inputParameters);
+                    partnersName1 = insertParameterValues(
+                        partnersName1,
+                        inputParameters
+                    );
+                    partnersName2 = insertParameterValues(
+                        partnersName2,
+                        inputParameters
+                    );
 
-                    PartnerRef ref = partnerRefs.getOrPut(partnersName1, partnersName2);
+                    PartnerRef ref = partnerRefs.getOrPut(
+                        partnersName1,
+                        partnersName2
+                    );
                     returnedRefs.add(ref);
                     break;
             }
         }
 
         return returnedRefs;
-
     }
 
     @Override
@@ -642,31 +947,49 @@ public class RunScript extends GeneralOutputter {
     }
 
     protected void addParameterDescriptions() {
-        parameters.get(SCRIPT_MODE)
-                .setDescription("Select the source for the script code:<br><ul>" + "<li>\"" + ScriptModes.SCRIPT_FILE
-                        + "\" Load the macro from the file specified by the \"" + SCRIPT_FILE + "\" parameter.</li>"
+        parameters
+            .get(SCRIPT_MODE)
+            .setDescription(
+                "Select the source for the script code:<br><ul>" +
+                    "<li>\"" +
+                    ScriptModes.SCRIPT_FILE +
+                    "\" Load the macro from the file specified by the \"" +
+                    SCRIPT_FILE +
+                    "\" parameter.</li>" +
+                    "<li>\"" +
+                    ScriptModes.SCRIPT_TEXT +
+                    "\" Script code is written directly into the \"" +
+                    SCRIPT_TEXT +
+                    "\" box.</li></ul>"
+            );
 
-                        + "<li>\"" + ScriptModes.SCRIPT_TEXT + "\" Script code is written directly into the \""
-                        + SCRIPT_TEXT + "\" box.</li></ul>");
+        parameters
+            .get(SCRIPT_LANGUAGE)
+            .setDescription(
+                "Specify the language of the script written in the \"" +
+                    SCRIPT_TEXT +
+                    "\" box.  This parameter is not necessary when loading a script from file, since the file extension provides the language information."
+            );
 
-        parameters.get(SCRIPT_LANGUAGE).setDescription("Specify the language of the script written in the \""
-                + SCRIPT_TEXT
-                + "\" box.  This parameter is not necessary when loading a script from file, since the file extension provides the language information.");
+        parameters
+            .get(SCRIPT_TEXT)
+            .setDescription(
+                "Script code to be executed.  Access to the active MIA workspace and module are provided by the first two lines of code (\"#@ io.github.mianalysis.mia.object.Workspace workspace\" and \"#@ io.github.mianalysis.mia.module.Module thisModule\"), which are included by default.  With these lines present in the script, the workspace can be accessed via the \"workspace\" variable and the current module (i.e. this script module) via the \"thisModule\" variable."
+            );
 
-        parameters.get(SCRIPT_TEXT).setDescription(
-                "Script code to be executed.  Access to the active MIA workspace and module are provided by the first two lines of code (\"#@ io.github.mianalysis.mia.object.Workspace workspace\" and \"#@ io.github.mianalysis.mia.module.Module thisModule\"), which are included by default.  With these lines present in the script, the workspace can be accessed via the \"workspace\" variable and the current module (i.e. this script module) via the \"thisModule\" variable.");
-
-        parameters.get(SCRIPT_FILE).setDescription("Select a script file to be run by this module.  As with the \""
-                + SCRIPT_TEXT
-                + "\" parameter, this script can start with the lines \"#@ io.github.mianalysis.mia.object.Workspace workspace\" and \"#@ io.github.mianalysis.mia.module.Module thisModule\", which provide access to the active workspace and this module.");
+        parameters
+            .get(SCRIPT_FILE)
+            .setDescription(
+                "Select a script file to be run by this module.  As with the \"" +
+                    SCRIPT_TEXT +
+                    "\" parameter, this script can start with the lines \"#@ io.github.mianalysis.mia.object.Workspace workspace\" and \"#@ io.github.mianalysis.mia.module.Module thisModule\", which provide access to the active workspace and this module."
+            );
 
         super.addParameterDescriptions();
-
     }
 
     private ParameterUpdaterAndGetter getParameterUpdaterAndGetter() {
         return new ParameterUpdaterAndGetter() {
-
             @Override
             public Parameters updateAndGet(Parameters params) {
                 Parameters returnedParameters = new Parameters();
@@ -675,18 +998,23 @@ public class RunScript extends GeneralOutputter {
                 returnedParameters.add(params.getParameter(PARAMETER_TYPE));
                 switch ((String) params.getValue(PARAMETER_TYPE, null)) {
                     case ParameterTypes.BOOLEAN:
-                        returnedParameters.add(params.getParameter(PARAMETER_CHECKBOX));
+                        returnedParameters.add(
+                            params.getParameter(PARAMETER_CHECKBOX)
+                        );
                         break;
                     case ParameterTypes.NUMBER:
-                        returnedParameters.add(params.getParameter(PARAMETER_NUMERIC_VALUE));
+                        returnedParameters.add(
+                            params.getParameter(PARAMETER_NUMERIC_VALUE)
+                        );
                         break;
                     case ParameterTypes.TEXT:
-                        returnedParameters.add(params.getParameter(PARAMETER_TEXT_VALUE));
+                        returnedParameters.add(
+                            params.getParameter(PARAMETER_TEXT_VALUE)
+                        );
                         break;
                 }
 
                 return returnedParameters;
-
             }
         };
     }

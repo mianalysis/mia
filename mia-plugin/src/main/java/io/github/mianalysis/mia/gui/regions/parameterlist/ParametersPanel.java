@@ -251,7 +251,7 @@ public class ParametersPanel extends JScrollPane {
         // Adding an add button
         if (group.isEditable())
             addAdvancedParameterControl(group, c);
-        
+
         c.gridy++;
         panel.add(getInvisibleSeparator(), c);
 
