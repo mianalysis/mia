@@ -146,7 +146,7 @@ public class RunPython extends Module {
                 + "  - python=3.9\n"
                 + "  - pip\n"
                 + "  - pip:\n"
-                + "    - nummpy\n"
+                + "    - numpy\n"
                 + "    - appose\n";
 
     }
