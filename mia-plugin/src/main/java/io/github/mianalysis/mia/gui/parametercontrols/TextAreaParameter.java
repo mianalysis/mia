@@ -1,5 +1,6 @@
 package io.github.mianalysis.mia.gui.parametercontrols;
 
+import ij.Prefs;
 import io.github.mianalysis.mia.gui.GUI;
 import io.github.mianalysis.mia.module.core.OutputControl;
 import io.github.mianalysis.mia.object.parameters.abstrakt.CaretReporter;
@@ -9,12 +10,15 @@ import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.awt.event.FocusEvent;
 import java.awt.event.FocusListener;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseListener;
 import java.awt.event.MouseMotionListener;
 import javax.swing.BorderFactory;
+import javax.swing.JCheckBox;
 import javax.swing.JComponent;
 import javax.swing.JEditorPane;
 import javax.swing.JLabel;
@@ -38,6 +42,7 @@ public class TextAreaParameter
     private JLabel resizeBar;
     private RSyntaxTextArea textArea;
     private RTextScrollPane objectsScrollPane;
+    private JCheckBox showLineNumbersCheckbox;
     private String prevString = "";
     private int dragStartY;
 
@@ -73,7 +78,7 @@ public class TextAreaParameter
         if (document instanceof PlainDocument) {
             document.putProperty(PlainDocument.tabSizeAttribute, 4);
         }
-        // textArea.setEditable(((TextAreaP) parameter).isEditable());
+
         textArea.putClientProperty(
             JEditorPane.HONOR_DISPLAY_PROPERTIES,
             Boolean.TRUE
@@ -86,7 +91,6 @@ public class TextAreaParameter
         textArea.setWrapStyleWord(true);
 
         objectsScrollPane = new RTextScrollPane(textArea);
-        objectsScrollPane.setLineNumbersEnabled(true);
         objectsScrollPane.setPreferredSize(new Dimension(0, height));
         objectsScrollPane.setVerticalScrollBarPolicy(
             JScrollPane.VERTICAL_SCROLLBAR_ALWAYS
@@ -98,6 +102,13 @@ public class TextAreaParameter
         objectsScrollPane.getVerticalScrollBar().setValue(0);
         objectsScrollPane.setViewportBorder(BorderFactory.createEmptyBorder());
         control.add(objectsScrollPane, c);
+
+        boolean showLineNumbers = Prefs.get(
+            "MIA.TextAreaParameter.showLineNumbers",
+            true
+        );
+        objectsScrollPane.setLineNumbersEnabled(showLineNumbers);
+
 
         resizeBar = new JLabel("Drag to resize", SwingConstants.CENTER);
         resizeBar.setPreferredSize(new Dimension(0, 20));
@@ -139,9 +150,35 @@ public class TextAreaParameter
                 public void mouseMoved(MouseEvent e) {}
             }
         );
+
         c.gridy++;
         c.gridy++;
         control.add(resizeBar, c);
+
+        showLineNumbersCheckbox = new JCheckBox(
+            "Show line numbers",
+            showLineNumbers
+        );
+        showLineNumbersCheckbox.setPreferredSize(new Dimension(0, 20));
+        showLineNumbersCheckbox.addActionListener(
+            new ActionListener() {
+                @Override
+                public void actionPerformed(ActionEvent e) {
+                    boolean showLineNumbers = (
+                        (JCheckBox) e.getSource()
+                    ).isSelected();
+                    objectsScrollPane.setLineNumbersEnabled(showLineNumbers);
+                    Prefs.set(
+                        "MIA.TextAreaParameter.showLineNumbers",
+                        showLineNumbers
+                    );
+                }
+            }
+        );
+
+        c.gridy++;
+        control.add(showLineNumbersCheckbox, c);
+
     }
 
     public int getCaretPosition() {
