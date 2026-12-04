@@ -37,6 +37,7 @@ import io.github.mianalysis.mia.object.coordinates.volume.PointOutOfRangeExcepti
 import io.github.mianalysis.mia.object.coordinates.volume.SpatCal;
 import io.github.mianalysis.mia.object.coordinates.volume.VolumeType;
 import io.github.mianalysis.mia.object.image.Image;
+import io.github.mianalysis.mia.object.image.renderer.OverlayToggleKeyListener;
 import io.github.mianalysis.mia.object.measurements.Measurement;
 import io.github.mianalysis.mia.object.parameters.BooleanP;
 import io.github.mianalysis.mia.object.parameters.ChoiceP;
@@ -70,7 +71,7 @@ import io.github.mianalysis.mia.process.imagej.IntensityMinMax;
 public class SpotDetection extends Module {
 
 	/**
-	* 
+	*
 	*/
     public static final String INPUT_SEPARATOR = "Image input, object output";
 
@@ -86,12 +87,12 @@ public class SpotDetection extends Module {
 
 
 	/**
-	* 
+	*
 	*/
     public static final String SPOT_SEPARATOR = "Spot detection";
 
 	/**
-	* 
+	*
 	*/
     public static final String DETECTION_MODE = "Detection mode";
 
@@ -190,7 +191,7 @@ public class SpotDetection extends Module {
             for (Obj newSpot:newSpots)
                 newSpot.translateCoords(0, 0, z);
 
-        }        
+        }
 
         return spotObjects;
 
@@ -312,6 +313,8 @@ public class SpotDetection extends Module {
 
         // Displaying the overlay
         ipl.show();
+        ipl.getWindow().addKeyListener(new OverlayToggleKeyListener(ipl));
+
 
     }
 
@@ -474,8 +477,8 @@ Workspace workspace = null;
     }
 
     @Override
-    public ObjMetadataRefs updateAndGetObjectMetadataRefs() {  
-	return null; 
+    public ObjMetadataRefs updateAndGetObjectMetadataRefs() {
+	return null;
     }
 
     @Override

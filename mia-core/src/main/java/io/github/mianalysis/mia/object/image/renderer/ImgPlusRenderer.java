@@ -17,7 +17,7 @@ public class ImgPlusRenderer implements ImageRenderer {
     @Override
     public void render(Image image, String title, LUT lut, boolean normalise, String displayMode, Overlay overlay) {
         ImagePlus dispIpl = ImageJFunctions.show(image.getImgPlus());
-        
+
         // Adds the specified overlay rather than the overlay associated with this image
         // ImagePlus ipl = image.getImagePlus();
         ImgPlus img = image.getImgPlus();
@@ -57,26 +57,7 @@ public class ImgPlusRenderer implements ImageRenderer {
 
         dispIpl.show();
 
-        dispIpl.getWindow().addKeyListener(new KeyListener() {
-            @Override
-            public void keyTyped(KeyEvent e) {
-            }
-
-            @Override
-            public void keyPressed(KeyEvent e) {
-                String keyText = e.getKeyText(e.getKeyCode());
-
-                switch (keyText) {
-                    case "F12":
-                        dispIpl.toggleOverlay();
-                        return;    
-                    }
-                }
-
-            @Override
-            public void keyReleased(KeyEvent e) {
-            }
-        });
+        dispIpl.getWindow().addKeyListener(new OverlayToggleKeyListener(dispIpl));
 
     }
 }

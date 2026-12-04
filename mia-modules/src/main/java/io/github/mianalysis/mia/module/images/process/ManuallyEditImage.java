@@ -15,6 +15,7 @@ import io.github.mianalysis.mia.module.visualise.ShowImage;
 import io.github.mianalysis.mia.object.Workspace;
 import io.github.mianalysis.mia.object.image.Image;
 import io.github.mianalysis.mia.object.image.ImageFactory;
+import io.github.mianalysis.mia.object.image.renderer.OverlayToggleKeyListener;
 import io.github.mianalysis.mia.object.parameters.BooleanP;
 import io.github.mianalysis.mia.object.parameters.ChoiceP;
 import io.github.mianalysis.mia.object.parameters.InputImageP;
@@ -37,7 +38,7 @@ import io.github.mianalysis.mia.object.system.Status;
 public class ManuallyEditImage extends Module {
 
 	/**
-	* 
+	*
 	*/
     public static final String INPUT_SEPARATOR = "Image input/output";
 
@@ -58,7 +59,7 @@ public class ManuallyEditImage extends Module {
 
 
 	/**
-	* 
+	*
 	*/
     public static final String DISPLAY_SEPARATOR = "Display controls";
 
@@ -94,7 +95,7 @@ public class ManuallyEditImage extends Module {
         // Getting input image
         String inputImageName = parameters.getValue(INPUT_IMAGE,workspace);
         Image inputImage = workspace.getImages().get(inputImageName);
-        ImagePlus inputImagePlus = inputImage.getImagePlus();
+        ImagePlus inputIpl = inputImage.getImagePlus();
 
         // Getting parameters
         boolean applyToInput = parameters.getValue(APPLY_TO_INPUT,workspace);
@@ -103,29 +104,30 @@ public class ManuallyEditImage extends Module {
 
         // If applying to a new image, the input image is duplicated
         if (!applyToInput)
-            inputImagePlus = new Duplicator().run(inputImagePlus);
+            inputIpl = new Duplicator().run(inputIpl);
 
         // Displaying image to edit
         switch (channelMode) {
             case ChannelModes.COLOUR:
-                inputImagePlus.setDisplayMode(CompositeImage.COLOR);
+                inputIpl.setDisplayMode(CompositeImage.COLOR);
                 break;
             case ChannelModes.COMPOSITE:
-                inputImagePlus.setDisplayMode(CompositeImage.COMPOSITE);
+                inputIpl.setDisplayMode(CompositeImage.COMPOSITE);
                 break;
         }
-        inputImagePlus.show();
+        inputIpl.show();
+        inputIpl.getWindow().addKeyListener(new OverlayToggleKeyListener(inputIpl));
 
         // When the edits have been made, the user needs to click on the following
         // button to proceed
         IJ.runMacro("waitForUser(getArgument())", "Click \"OK\" once edits complete");
 
-        inputImagePlus.hide();
+        inputIpl.hide();
 
         // If the image is being saved as a new image, adding it to the workspace
         if (!applyToInput) {
             writeStatus("Adding image (" + outputImageName + ") to workspace");
-            Image outputImage = ImageFactory.createImage(outputImageName, inputImagePlus);
+            Image outputImage = ImageFactory.createImage(outputImageName, inputIpl);
             workspace.addImage(outputImage);
             if (showOutput)
                 outputImage.show();
@@ -182,8 +184,8 @@ return null;
     }
 
     @Override
-    public ObjMetadataRefs updateAndGetObjectMetadataRefs() {  
-	return null; 
+    public ObjMetadataRefs updateAndGetObjectMetadataRefs() {
+	return null;
     }
 
     @Override

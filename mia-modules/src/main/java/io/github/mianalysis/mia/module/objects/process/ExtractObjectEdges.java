@@ -23,6 +23,7 @@ import io.github.mianalysis.mia.object.coordinates.Point;
 import io.github.mianalysis.mia.object.coordinates.volume.PointOutOfRangeException;
 import io.github.mianalysis.mia.object.image.Image;
 import io.github.mianalysis.mia.object.image.ImageFactory;
+import io.github.mianalysis.mia.object.image.renderer.OverlayToggleKeyListener;
 import io.github.mianalysis.mia.object.imagej.LUTs;
 import io.github.mianalysis.mia.object.parameters.BooleanP;
 import io.github.mianalysis.mia.object.parameters.ChoiceP;
@@ -57,7 +58,7 @@ import io.github.mianalysis.mia.process.ColourFactory;
 public class ExtractObjectEdges extends Module {
 
     /**
-    * 
+    *
     */
     public static final String INPUT_SEPARATOR = "Object input/output";
 
@@ -101,7 +102,7 @@ public class ExtractObjectEdges extends Module {
     public static final String OUTPUT_INTERIOR_OBJECTS = "Output interior objects";
 
     /**
-    * 
+    *
     */
     public static final String DISTANCE_SEPARATOR = "Distance controls";
 
@@ -225,7 +226,7 @@ public class ExtractObjectEdges extends Module {
 
     public static Obj getRegion(Obj inputObject, Objs outputObjects, Image distImage, double edgeDistance, Mode mode) {
         ImagePlus distIpl = distImage.getImagePlus();
-        
+
         // Creating new edge object
         Obj outputObject = outputObjects.createAndAddNewObject(inputObject.getVolumeType());
         outputObject.setT(inputObject.getT());
@@ -316,6 +317,7 @@ public class ExtractObjectEdges extends Module {
         dispIpl.setPosition(1, 1, 1);
         dispIpl.updateChannelAndDraw();
         dispIpl.show();
+        dispIpl.getWindow().addKeyListener(new OverlayToggleKeyListener(dispIpl));
 
     }
 

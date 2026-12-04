@@ -3,19 +3,19 @@
  *
  * Source code downloaded from https://archive.md/l3Un5#selection-571.0-587.218 on 3rd November 2021.
  *
- * - This software is Copyright (C) 2008 Glenn Hudson released under Gnu Public License (GPL). Under 
- *   GPL you are free to use, modify, and redistribute the software. Please acknowledge Glenn Hudson 
- *   and Matt Duckham as the source of this software if you do use or adapt the code in further research 
+ * - This software is Copyright (C) 2008 Glenn Hudson released under Gnu Public License (GPL). Under
+ *   GPL you are free to use, modify, and redistribute the software. Please acknowledge Glenn Hudson
+ *   and Matt Duckham as the source of this software if you do use or adapt the code in further research
  *   or other work. For full details of GPL see http://www.gnu.org/licenses/gpl-3.0.txt.
  * - This software comes with no warranty of any kind, expressed or implied.
- * 
+ *
  * A paper with full details of the characteristic hulls algorithm is published in Pattern Recognition.
  * Duckham, M., Kulik, L., Worboys, M.F., Galton, A. (2008) Efficient generation of simple polygons for
  * characterizing the shape of a set of points in the plane. Pattern Recognition v41, 3224-3236
  *
- * The software was developed by Glenn Hudson while working with me as an RA. The characteristic shapes 
+ * The software was developed by Glenn Hudson while working with me as an RA. The characteristic shapes
  * algorithm is collaborative work between Matt Duckham, Lars Kulik, Antony Galton, and Mike Worboys.
- * 
+ *
  */
 
 package signalprocesser.voronoi;
@@ -66,23 +66,23 @@ import signalprocesser.voronoi.tools.CountryListModel;
 import signalprocesser.voronoi.tools.TestSuite;
 
 public class VoronoiTest extends javax.swing.JFrame {
-    
+
     javax.swing.ButtonGroup groupMatt = new javax.swing.ButtonGroup();
 
-	
+
 	// Frame height/width
     public static final int FRAME_WIDTH  = 800;
     public static final int FRAME_HEIGHT =  400;
-    
+
     // Margin around the generated shapes
     public static final int SHAPEMARGIN_TOPBOTTOM =  60;
     public static final int SHAPEMARGIN_LEFTRIGHT = 120;
-    
+
     public static final int POINT_SIZE = 10;
     public static final String SAVE_FILE = "voronoipoints.txt";
-    
+
     public static DebugTree treedialog = null;
-    
+
     private boolean SHOW_POINTS                     = false;
     private boolean SHOW_POINT_COORDINATES          = false;
     private boolean SHOW_MOUSE_LOCATION             = false;
@@ -91,28 +91,28 @@ public class VoronoiTest extends javax.swing.JFrame {
     private boolean SHOW_EXPECTED_BORDER            = false;
     private boolean SHOW_INTERSECTION_WITH_EXPECTED = false;
     private boolean SHOW_ALPHA_SHAPE = false;
-    
+
     private int backupboundaryenhancedvalue = -1;
-    
+
     private double expectedarea = -1;
-    
+
     private String lastdirectoryopened = null;
     private CountryListModel countrylistmodel;
-    private Shape alphashape; 
-    
+    private Shape alphashape;
+
     private SignalPanel panel;
     private ArrayList<VPoint> points = new ArrayList<VPoint>();
     private ArrayList<VPoint> borderpoints = null;
     private TestRepresentationWrapper representationwrapper = new TestRepresentationWrapper();
-    
+
     private AbstractRepresentation representation;
-        
+
     /** Creates new form MainFrame */
     public VoronoiTest() {
         // Inital components
         initComponents();
         initMattComponents();
-        
+
         // Sync the state with what is being visually shown
         sliderAreaCutOffToUseStateChanged(null);
         chkShowPointsActionPerformed(null);
@@ -128,11 +128,11 @@ public class VoronoiTest extends javax.swing.JFrame {
         chkMaxEdgesToRemoveActionPerformed(null);
         chkShowExpectedBorderActionPerformed(null);
         chkShowIntersectionActionPerformed(null);
-        
+
         // Set the default generation to use
         optLetterGenerationActionPerformed(null);
         //optCountryGenerationActionPerformed(null);
-        
+
         // Set the representation
         //optNone.setSelected(true);
         //optNoneActionPerformed(null);
@@ -140,25 +140,25 @@ public class VoronoiTest extends javax.swing.JFrame {
         optEdgeRemovalActionPerformed(null);
         //optClustering.setSelected(true);
         //optClusteringActionPerformed(null);
-        
+
         // Load any saved points
         //try {
         //    loadPoints();
         //} catch ( IOException e ) {
         //    displayError(e);
        // }
-        
+
         // Set countries to country list
         try {
             cboCountries.setModel( countrylistmodel = new CountryListModel(cboCountries,CountryData.getCountryList()) );
         } catch ( IOException e ) {
             displayError(e);
         }
-        
+
         // Add panel
         panel = new SignalPanel();
         getContentPane().add(panel, java.awt.BorderLayout.CENTER);
-        
+
         // Center the entire frame
         Dimension screensize = Toolkit.getDefaultToolkit().getScreenSize();
         super.setBounds(
@@ -166,19 +166,19 @@ public class VoronoiTest extends javax.swing.JFrame {
                 (screensize.height-FRAME_HEIGHT)/2,
                 FRAME_WIDTH, FRAME_HEIGHT);
     }
-    
+
     public class SignalPanel extends JPanel implements MouseListener, MouseMotionListener {
         private int mouse_x = -1;
         private int mouse_y = -1;
         private int attentiontopoint = -1;
         private VPoint attentiontovpoint = null;
         private VPoint attentiontovpoint_onclick = null;
-        
+
         public SignalPanel() {
             this.addMouseListener(this);
             this.addMouseMotionListener(this);
         }
-        
+
         public void mousePressed(MouseEvent e) {
             // If mouse button 1
             if ( e.getButton()==MouseEvent.BUTTON1 ) {
@@ -188,74 +188,74 @@ public class VoronoiTest extends javax.swing.JFrame {
                     // Get dimensions
                     double width = this.getWidth();
                     double height = this.getHeight();
-                    
+
                     // Add to vector
                     if ( representation==null ) {
                         points.add( new VPoint(e.getX(), e.getY()) );
                     } else {
                         points.add( representation.createPoint(e.getX(), e.getY()) );
                     }
-                    
+
                     // Save the points
                     //try {
                      //   savePoints();
                     //} catch ( IOException e2 ) {
                     //    displayError(e2);
                    // }
-                    
+
                     // Determine mouse over
                     int mouseoverindex = getPointOverIndex(e.getX(), e.getY());
                     if ( mouseoverindex!=attentiontopoint ) {
                         attentiontopoint = mouseoverindex;
                     }
-                    
+
                 }
             } else if ( attentiontovpoint!=null ) { // If other mouse button
                 points.remove(attentiontovpoint);
                 attentiontopoint = -1;
                 attentiontovpoint = null;
                 attentiontovpoint_onclick = null;
-                
+
                 // Save the points
                 //try {
                 //    savePoints();
                 //} catch ( IOException e2 ) {
                 //    displayError(e2);
                // }
-                
+
                 // Determine mouse over
                 int mouseoverindex = getPointOverIndex(e.getX(), e.getY());
                 if ( mouseoverindex!=attentiontopoint ) {
                     attentiontopoint = mouseoverindex;
                 }
-                
+
             }
 
             // Repaint
             this.getParent().repaint();
 
-            
+
             // Update controls (post repaint)
-            updateControls();            
+            updateControls();
         }
-        
+
         public void paintComponent(Graphics _g) {
             Graphics2D g = (Graphics2D) _g;
-            
+
             // Get dimensions
             double width = this.getWidth();
             double height = this.getHeight();
-            
+
             // Set background color
             g.setColor(Color.white);
             g.fillRect(0,0,(int)width,(int)height);
-            
+
             // Draw mouse coord
             g.setColor(Color.black);
             if ( SHOW_MOUSE_LOCATION || SHOW_INTERACTIVE_SWEEPLINE ) {
                 g.drawString("(" + mouse_x + ", " + mouse_y + ")", 5 , (int)height-20);
             }
-            
+
             // Run algorithm
             // ( being very careful to catch errors and show them to the user )
             try {
@@ -283,25 +283,25 @@ public class VoronoiTest extends javax.swing.JFrame {
                 points.clear();
                 displayError(e); throw e;
             }
-            
+
             // Show Intersection with expected border
             if ( SHOW_INTERSECTION_WITH_EXPECTED && borderpoints!=null && representation instanceof TriangulationRepresentation) {
                 // Get the representation
                 TriangulationRepresentation triangularrep = (TriangulationRepresentation) representation;
-                
+
                 // Check we're in edge removal mode
                 if ( triangularrep.getMode()==TriangulationRepresentation.MODE_REDUCE_OUTER_BOUNDARIES ) {
                     // Create the initial area required
                     Area area = ShapeGeneration.createArea( borderpoints );
-                    
+
                     // Calculate the exclusive or with second area
                     ArrayList outterpoints = triangularrep.getPointsFormingOutterBoundary();
                     area.exclusiveOr( ShapeGeneration.createArea( outterpoints ) );
-                    
+
                     // Draw the resulting shape
                     g.setPaint(Color.yellow);
                     g.fill( ShapeGeneration.createShape(area) );
-                    
+
                     // Set captions appropriately
                     try {
                         Shape shape = ShapeGeneration.createShape(area);
@@ -328,7 +328,7 @@ public class VoronoiTest extends javax.swing.JFrame {
                     }
                 }
             }
-            
+
             // Draw the expected border (if we even have one)
             if ( SHOW_EXPECTED_BORDER && borderpoints!=null ) {
                 VPoint prev = null;
@@ -340,16 +340,16 @@ public class VoronoiTest extends javax.swing.JFrame {
                         prev = point;
                         continue;
                     }
-                    
+
                     // Paint line
                     g.drawLine(prev.x, prev.y, point.x, point.y);
-                    
+
                     // Set the new previous point
                     prev = point;
                 }
                 g.setStroke(originalstroke);
             }
-            
+
             // Drawing points
             if ( points!=null && SHOW_POINTS ) {
                 g.setColor(Color.blue);
@@ -360,7 +360,7 @@ public class VoronoiTest extends javax.swing.JFrame {
                     }
                 }
             }
-            
+
             // Show circle events
             if ( SHOW_CIRCLEEVENTS ) {
                 g.setColor(Color.red);
@@ -375,17 +375,17 @@ public class VoronoiTest extends javax.swing.JFrame {
             // Show alpha shapes
             if(SHOW_ALPHA_SHAPE){
                 // Draw the resulting shape
-            	
+
                 g.setPaint(Color.green);
                 g.draw(alphashape);
                 g.setPaint(new Color(0,255,0,25));
                 g.fill(alphashape);
             }
-            
+
             // Paint the representation
             if ( representation!=null ) {
                 g.setColor(Color.magenta);
-                
+
                 // Be very careful to catch errors and show them to the user
                 try {
                     representation.paint(g);
@@ -396,19 +396,19 @@ public class VoronoiTest extends javax.swing.JFrame {
                 }
             }
         }
-        
+
         public void mouseMoved(MouseEvent e) {
             if ( mouse_x==e.getX() && mouse_y==e.getY() ) return;
             int mouseoverindex = getPointOverIndex(mouse_x = e.getX(), mouse_y = e.getY());
             if ( mouseoverindex!=attentiontopoint ) {
                 attentiontopoint = mouseoverindex;
             }
-            
+
             if ( SHOW_MOUSE_LOCATION || SHOW_INTERACTIVE_SWEEPLINE ) {
                 this.repaint();
             }
         }
-        
+
         private int getPointOverIndex(int mouse_x, int mouse_y) {
             for ( int x=0 ; x<points.size() ; x++ ) {
                 VPoint point = points.get(x);
@@ -421,7 +421,7 @@ public class VoronoiTest extends javax.swing.JFrame {
             attentiontovpoint = null;
             return -1;
         }
-        
+
         // Ignored
         public void mouseDragged(MouseEvent e) {}
         public void mouseEntered(MouseEvent e) {}
@@ -429,7 +429,7 @@ public class VoronoiTest extends javax.swing.JFrame {
         public void mouseClicked(MouseEvent e) {}
         public void mouseReleased(MouseEvent e) {}
     }
-    
+
     private void savePoints() throws IOException {
         savePoints(SAVE_FILE);
     }
@@ -447,7 +447,7 @@ public class VoronoiTest extends javax.swing.JFrame {
         }
         writer.close();
     }
-    
+
     private void loadPoints() throws IOException {
         loadPoints(SAVE_FILE);
     }
@@ -455,15 +455,15 @@ public class VoronoiTest extends javax.swing.JFrame {
         // Clear the points array
         points.clear();
         borderpoints = null;
-        
+
         // Load the points
         try {
             BufferedReader reader = new BufferedReader(new FileReader(filename));
-            
+
             String line;
             while ( (line=reader.readLine())!=null ) {
                 if ( line.trim().length()<=0 ) continue;
-                
+
                 // Split components of line
                 String[] values;
                 if ( line.indexOf(',')>0 ) {
@@ -473,11 +473,11 @@ public class VoronoiTest extends javax.swing.JFrame {
                 } else {
                     throw new IOException("Expected value line to be comma or space seperated - except found neither");
                 }
-                
+
                 // Get values
                 int x = Integer.parseInt(values[0]);
                 int y = Integer.parseInt(values[1]);
-                
+
                 // Add to points array
                 if ( representation==null ) {
                     points.add( new VPoint(x, y) );
@@ -490,35 +490,35 @@ public class VoronoiTest extends javax.swing.JFrame {
             // ignore this exception
         }
     }
-    
+
     private void initMattComponents(){
     	JCollapsiblePanel mattPanel = new JCollapsiblePanel();
         mattPanel.setBorder(javax.swing.BorderFactory.createTitledBorder("Matt's custom controls"));
     	JButton hi = new JButton("Read in alpha shape");
     	mattPanel.add(hi);
-        //panelTop.add(mattPanel);    	
+        //panelTop.add(mattPanel);
         hi.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 hiActionPerformed(evt);
             }
         });
     }
-    
+
     private void hiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_optMaxEdgeOfSmallestTEdgeActionPerformed
-    	
+
     	javax.swing.JFileChooser jfc = new javax.swing.JFileChooser();
     	//jfc.setCurrentDirectory(new File("d:/Research/Live/Nonconvex"));
     	jfc.showOpenDialog(this);
-    	
-    	String filename = jfc.getSelectedFile().getAbsolutePath();  	
+
+    	String filename = jfc.getSelectedFile().getAbsolutePath();
     	// Read in alphashape
 		int [] points = this.getAlphaShapeFromFile(filename + "-alf");
 		//for(int i=0; i<points.length; i++){
 		//	System.out.println(points[i]);
 		//}
-		
+
 		// Read in point locations from file
-		int no_coords = 0; 
+		int no_coords = 0;
     	try{
     		java.io.FileReader fr = new java.io.FileReader(filename);
     		BufferedReader br = new BufferedReader(fr);
@@ -528,14 +528,14 @@ public class VoronoiTest extends javax.swing.JFrame {
     		br.close();
     		fr.close();
     	}catch(IOException e){e.printStackTrace(System.out);}
-    	
+
     	// Store data about point locations
-    	int [][] coords = new int[no_coords][2];     	
+    	int [][] coords = new int[no_coords][2];
     	try{
     		java.io.FileReader fr = new java.io.FileReader(filename);
     		BufferedReader br = new BufferedReader(fr);
     		String line = br.readLine();
-    		int count = 0; 
+    		int count = 0;
     		while(line!=null){
     			StringTokenizer st = new StringTokenizer(line);
     			try{
@@ -544,7 +544,7 @@ public class VoronoiTest extends javax.swing.JFrame {
     				//System.out.println(x + ", " + y  + ", " + count);
     				coords[count][0] = x;
     				coords[count][1] = y;
-    				count++; 
+    				count++;
     			}catch(Exception e){System.out.println("Ignored");}
     			line = br.readLine();
     		}
@@ -552,13 +552,13 @@ public class VoronoiTest extends javax.swing.JFrame {
 
     	// Construct geometry from alphashape
     	java.awt.geom.GeneralPath gp = new java.awt.geom.GeneralPath();
-    	boolean move = true; 
+    	boolean move = true;
     	for(int i=0; i<points.length; i++){
     		if(move){
     			gp.moveTo(coords[points[i]][0], coords[points[i]][1]);
     			move=false;
-    		} else { 
-    			
+    		} else {
+
     			//System.out.println(i + ", " + points[i]);
     			//System.out.println(coords[points[i]][0]);
     			gp.lineTo(coords[Math.abs(points[i])][0], coords[Math.abs(points[i])][1]);
@@ -569,20 +569,20 @@ public class VoronoiTest extends javax.swing.JFrame {
     		}
     	}
 		gp.closePath();
-		alphashape = gp;    		
+		alphashape = gp;
 		SHOW_ALPHA_SHAPE = true;
-		this.repaint();        
+		this.repaint();
     }
 
-    
+
    private int[] getAlphaShapeFromFile(String filename){
 
-	   // Find number of lines in alf output from alpha shape code. 
+	   // Find number of lines in alf output from alpha shape code.
 	   // Note first line is always a comment
-	   int count=0; 
+	   int count=0;
 	   try{
 		   java.io.FileReader fr = new java.io.FileReader(filename);
-		   BufferedReader br = new BufferedReader(fr);     		
+		   BufferedReader br = new BufferedReader(fr);
 		   String line = br.readLine();
 		   line=br.readLine();
 		   while(line!=null){
@@ -592,28 +592,28 @@ public class VoronoiTest extends javax.swing.JFrame {
 		   br.close();
 		   fr.close();
 	   }catch(IOException e){e.printStackTrace(System.out);}
-		
+
 	   // Read in all data
 	   System.out.println(count);
 	   int [][] data = new int[count][2];
 	   try{
 		   java.io.FileReader fr = new java.io.FileReader(filename);
-		   BufferedReader br = new BufferedReader(fr);     		
+		   BufferedReader br = new BufferedReader(fr);
 		   String line = br.readLine();
-		   line=br.readLine(); // Ignore first comment line 
+		   line=br.readLine(); // Ignore first comment line
 		   int lineno = 0;
 		   while(line!=null){
 			   StringTokenizer st = new StringTokenizer(line);
 			   try{
 				   data[lineno][0] = Integer.parseInt(st.nextToken());
 				   data[lineno][1]= Integer.parseInt(st.nextToken());
-				   
+
 			   }catch(Exception e){e.printStackTrace(System.out);}
-			   line=br.readLine();			
-			   lineno++; 
+			   line=br.readLine();
+			   lineno++;
 		}
 	   }catch(IOException e){e.printStackTrace(System.out);}
-	   
+
 	   // Process data into correct order
 	   boolean more = true;
 	   boolean change = true;
@@ -639,7 +639,7 @@ public class VoronoiTest extends javax.swing.JFrame {
 			   else{
 				   if(data[i][0]==lastnumber){
 					   points[lineno]=data[i][1];
-					   lineno+=1; 
+					   lineno+=1;
 					   lastnumber = data[i][1];
 					   data[i][0]=-1;
 					   data[i][1]=-1;
@@ -647,8 +647,8 @@ public class VoronoiTest extends javax.swing.JFrame {
 				   }
 				   else if (data[i][1]==lastnumber){
 					   points[lineno]=data[i][0];
-					   lineno+=1; 
-					   lastnumber = data[i][0];					   
+					   lineno+=1;
+					   lastnumber = data[i][0];
 					   data[i][0]=-1;
 					   data[i][1]=-1;
 					   change=true;
@@ -659,18 +659,18 @@ public class VoronoiTest extends javax.swing.JFrame {
 	   }
 	   System.out.println("Lineno=" + lineno + ", points=" + points.length);
 	   for(int i=0; i<points.length; i++){
-		   System.out.println(points[i]);		   
+		   System.out.println(points[i]);
 	   }
-	   if(lineno>=points.length-1)more=false; 
+	   if(lineno>=points.length-1)more=false;
 	   lastnumber=-1;
-	   lineno=lineno-1; 
+	   lineno=lineno-1;
 	   change=true;
 	   // Place negative number at end of segment
 	   points[lineno-1]=-points[lineno-1];
 	   }
-	   return points; 
+	   return points;
    }
-    
+
     /** This method is called from within the constructor to
      * initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is
@@ -1539,90 +1539,90 @@ public class VoronoiTest extends javax.swing.JFrame {
         getContentPane().add(scrollRight, java.awt.BorderLayout.EAST);
 
     }// </editor-fold>//GEN-END:initComponents
-    
+
     private void chkShowMouseLocationActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_chkShowMouseLocationActionPerformed
         SHOW_MOUSE_LOCATION = chkShowMouseLocation.isSelected();
         this.repaint();
     }//GEN-LAST:event_chkShowMouseLocationActionPerformed
-    
+
     private void chkShowPointsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_chkShowPointsActionPerformed
         SHOW_POINTS = chkShowPoints.isSelected();
         this.repaint();
     }//GEN-LAST:event_chkShowPointsActionPerformed
-    
+
     private void optNormalisedLengthRestrictionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_optNormalisedLengthRestrictionActionPerformed
         updateControls();
     }//GEN-LAST:event_optNormalisedLengthRestrictionActionPerformed
-    
+
     private void sliderNormalisedLengthRestrictionStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_sliderNormalisedLengthRestrictionStateChanged
         // No need to updateControls() - just repaint
         this.repaint();
     }//GEN-LAST:event_sliderNormalisedLengthRestrictionStateChanged
-    
+
     private void btnExportToSVGActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnExportToSVGActionPerformed
     }//GEN-LAST:event_btnExportToSVGActionPerformed
-    
+
     private void cboInternalMinDensityActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cboInternalMinDensityActionPerformed
         btnGenerate.doClick();
     }//GEN-LAST:event_cboInternalMinDensityActionPerformed
-    
+
     private void cboShapePointsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cboShapePointsActionPerformed
         btnGenerate.doClick();
     }//GEN-LAST:event_cboShapePointsActionPerformed
-    
+
     private void btnExitActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnExitActionPerformed
         System.exit(0);
     }//GEN-LAST:event_btnExitActionPerformed
-    
+
     private void chkShowIntersectionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_chkShowIntersectionActionPerformed
         SHOW_INTERSECTION_WITH_EXPECTED = chkShowIntersection.isSelected();
         this.repaint();
     }//GEN-LAST:event_chkShowIntersectionActionPerformed
-    
+
     private void chkAddShapePointsToSplitLongLinesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_chkAddShapePointsToSplitLongLinesActionPerformed
         btnGenerate.doClick();
     }//GEN-LAST:event_chkAddShapePointsToSplitLongLinesActionPerformed
-    
+
     private void cboCountriesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cboCountriesActionPerformed
         btnGenerate.doClick();
     }//GEN-LAST:event_cboCountriesActionPerformed
-    
+
     private void optCountryGenerationActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_optCountryGenerationActionPerformed
         // By default, don't split long lines for countries
         chkAddShapePointsToSplitLongLines.setSelected(false);
-        
+
         // Setup panel combo box
         panelGenerationSelection.removeAll();
         panelGenerationSelection.add( cboCountries );
         panelGenerationSelection.validate();
         panelGenerationSelection.repaint();
     }//GEN-LAST:event_optCountryGenerationActionPerformed
-    
+
     private void optLetterGenerationActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_optLetterGenerationActionPerformed
         // By default, split long lines for letters
         chkAddShapePointsToSplitLongLines.setSelected(true);
-        
+
         // Setup letter text field
         panelGenerationSelection.removeAll();
         panelGenerationSelection.add( txtLetter );
         panelGenerationSelection.validate();
         panelGenerationSelection.repaint();
     }//GEN-LAST:event_optLetterGenerationActionPerformed
-    
+
     private void btnLoadActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLoadActionPerformed
         JFileChooser fileChooser = new JFileChooser();
         fileChooser.setDialogType(JFileChooser.OPEN_DIALOG);
         fileChooser.setDialogTitle("Choose Points File to Load");
         String directory = ( lastdirectoryopened!=null ? lastdirectoryopened : fileChooser.getCurrentDirectory().getAbsolutePath() );
         fileChooser.setSelectedFile( new File( directory + File.separator + "pointsfile.txt" ) );
-        
+
         int returnval = fileChooser.showOpenDialog(this);
         if( returnval==JFileChooser.APPROVE_OPTION ) {
             File file = fileChooser.getSelectedFile();
-            
+
             // Set last directory
             lastdirectoryopened = file.getPath();
-            
+
             // Load the points file
             boolean loadsuccessful;
             try {
@@ -1632,10 +1632,10 @@ public class VoronoiTest extends javax.swing.JFrame {
                 displayError(e);
                 loadsuccessful = false;
             }
-            
+
             // Refresh the screen
             panel.repaint();
-            
+
             // Save the points file back to our default save file
             if ( loadsuccessful ) {
                 try {
@@ -1646,21 +1646,21 @@ public class VoronoiTest extends javax.swing.JFrame {
             }
         }
     }//GEN-LAST:event_btnLoadActionPerformed
-    
+
     private void btnSaveActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSaveActionPerformed
         JFileChooser fileChooser = new JFileChooser();
         fileChooser.setDialogType(JFileChooser.SAVE_DIALOG);
         fileChooser.setDialogTitle("Choose location to Save Points File");
         String directory = ( lastdirectoryopened!=null ? lastdirectoryopened : fileChooser.getCurrentDirectory().getAbsolutePath() );
         fileChooser.setSelectedFile( new File( directory + File.separator + "pointsfile.txt" ) );
-        
+
         int returnval = fileChooser.showSaveDialog(this);
         if( returnval==JFileChooser.APPROVE_OPTION ) {
             File file = fileChooser.getSelectedFile();
-            
+
             // Set last directory
             lastdirectoryopened = file.getPath();
-            
+
             // Write the file
             try {
                 savePoints(file.getAbsolutePath());
@@ -1669,21 +1669,21 @@ public class VoronoiTest extends javax.swing.JFrame {
             }
         }
     }//GEN-LAST:event_btnSaveActionPerformed
-    
+
     private void btnExportActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSaveActionPerformed
         JFileChooser fileChooser = new JFileChooser();
         fileChooser.setDialogType(JFileChooser.SAVE_DIALOG);
         fileChooser.setDialogTitle("Choose location to Save Points File");
         String directory = ( lastdirectoryopened!=null ? lastdirectoryopened : fileChooser.getCurrentDirectory().getAbsolutePath() );
         fileChooser.setSelectedFile( new File( directory + File.separator + "pointsfile.txt" ) );
-        
+
         int returnval = fileChooser.showSaveDialog(this);
         if( returnval==JFileChooser.APPROVE_OPTION ) {
             File file = fileChooser.getSelectedFile();
-            
+
             // Set last directory
             lastdirectoryopened = file.getPath();
-            
+
             // Write the file
             try {
                 exportPoints(file.getAbsolutePath());
@@ -1692,35 +1692,35 @@ public class VoronoiTest extends javax.swing.JFrame {
             }
         }
     }//GEN-LAST:event_btnSaveActionPerformed
-    
+
     private void cboFontActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cboFontActionPerformed
         if ( optLetterGeneration.isSelected() ) {
             btnGenerate.doClick();
         }
     }//GEN-LAST:event_cboFontActionPerformed
-    
+
     private void chkShowExpectedBorderActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_chkShowExpectedBorderActionPerformed
         SHOW_EXPECTED_BORDER = chkShowExpectedBorder.isSelected();
         this.repaint();
     }//GEN-LAST:event_chkShowExpectedBorderActionPerformed
-    
+
     private void cboShapePointMinDensityActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cboShapePointMinDensityActionPerformed
         btnGenerate.doClick();
     }//GEN-LAST:event_cboShapePointMinDensityActionPerformed
-    
+
     private void cboInternalPointsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cboInternalPointsActionPerformed
         btnGenerate.doClick();
     }//GEN-LAST:event_cboInternalPointsActionPerformed
-    
+
     private void btnGenerateActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGenerateActionPerformed
         StatusDialog.start(this,"Generating Shape", "Please wait while shape is generated", new Thread() {
             public void run() {
                 // Print text layout
                 Rectangle shapebounds = new Rectangle(SHAPEMARGIN_LEFTRIGHT, SHAPEMARGIN_TOPBOTTOM, (int)panel.getWidth()-2*SHAPEMARGIN_LEFTRIGHT, (int)panel.getHeight()-2*SHAPEMARGIN_TOPBOTTOM);
-                
+
                 // Get Point
                 Font font = new Font((String)cboFont.getSelectedItem(),Font.BOLD,200);
-                
+
                 // Get Shape Point Varibles
                 int shapepoint_mindensity = Integer.parseInt((String)cboShapePointMinDensity.getSelectedItem());
                 int shapepoints;
@@ -1737,7 +1737,7 @@ public class VoronoiTest extends javax.swing.JFrame {
                         return;
                     }
                 }
-                
+
                 // Get Internal Point Varibles
                 int internal_mindensity = Integer.parseInt((String)cboInternalMinDensity.getSelectedItem());
                 int internalpoints;
@@ -1754,11 +1754,11 @@ public class VoronoiTest extends javax.swing.JFrame {
                         return;
                     }
                 }
-                
+
                 // Remove the set of old points
                 points = null;
                 borderpoints = null;
-                
+
                 // Create the shape
                 ArrayList<VPoint> newborderpoints = null;
                 if ( optLetterGeneration.isSelected() ) {
@@ -1771,7 +1771,7 @@ public class VoronoiTest extends javax.swing.JFrame {
                 } else if ( optCountryGeneration.isSelected() ) {
                     // Get the selected country file
                     String countryfile = countrylistmodel.getSelectedCountry();
-                    
+
                     // Get the points that form this country
                     try {
                         newborderpoints = CountryData.getCountryData(countryfile, shapebounds);
@@ -1783,7 +1783,7 @@ public class VoronoiTest extends javax.swing.JFrame {
                     displayError("Unknown generation type selected");
                     return;
                 }
-                
+
                 // Generate random points
                 ArrayList<VPoint> newpoints = null;
                 try {
@@ -1795,12 +1795,12 @@ public class VoronoiTest extends javax.swing.JFrame {
                     displayError(e);
                     return;
                 }
-                
+
                 // Calculate the expected area and perimeter
                 expectedarea = VoronoiShared.calculateAreaOfShape(newborderpoints);
                 txtExpectedArea.setText( String.format("%.1f",expectedarea) + " pixels^2");
                 txtExpectedPerimeter.setText( String.format("%.1f",VoronoiShared.calculatePerimeterOfShape(newborderpoints)) + " pixels");
-                
+
                 // Convert points to the right form
                 borderpoints = newborderpoints;
                 if ( optNone.isSelected() ) {
@@ -1816,34 +1816,34 @@ public class VoronoiTest extends javax.swing.JFrame {
                 } else {
                     throw new RuntimeException("Unknown option selected");
                 }
-                
+
                 // Save the points
                 try {
                     savePoints();
                 } catch ( IOException e2 ) {
                     displayError(e2);
                 }
-                
+
                 // Repaint
                 repaint();
-                
+
                 // Update controls (post repaint)
                 updateControls();
             }
         });
         // Repaint
         this.repaint();
-        
+
         // Update controls (post repaint)
         updateControls();
     }//GEN-LAST:event_btnGenerateActionPerformed
-    
+
     private void txtLetterKeyTyped(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtLetterKeyTyped
         txtLetter.setText( Character.toString(evt.getKeyChar()) );
         evt.consume();
         btnGenerate.doClick();
     }//GEN-LAST:event_txtLetterKeyTyped
-    
+
     private void optClusteringActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_optClusteringActionPerformed
         enableEdgeRemovePanel( false );
         points = RepresentationFactory.convertPointsToTriangulationPoints(points);
@@ -1851,16 +1851,16 @@ public class VoronoiTest extends javax.swing.JFrame {
         ((TriangulationRepresentation)representation).setDetermineClustersMode();
         this.repaint();
     }//GEN-LAST:event_optClusteringActionPerformed
-    
+
     private void sliderApplyInProportionStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_sliderApplyInProportionStateChanged
         // No need to updateControls() - just repaint
         this.repaint();
     }//GEN-LAST:event_sliderApplyInProportionStateChanged
-    
+
     private void optApplyAboveMSTAndSmallestTEdgeInProportionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_optApplyAboveMSTAndSmallestTEdgeInProportionActionPerformed
         updateControls();
     }//GEN-LAST:event_optApplyAboveMSTAndSmallestTEdgeInProportionActionPerformed
-    
+
     private void chkShowMinimumSpanningTreeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_chkShowMinimumSpanningTreeActionPerformed
         if ( representation==null ) return;
         TriangulationRepresentation triangularrep = (TriangulationRepresentation) representation;
@@ -1871,17 +1871,17 @@ public class VoronoiTest extends javax.swing.JFrame {
         }
         this.repaint();
     }//GEN-LAST:event_chkShowMinimumSpanningTreeActionPerformed
-    
+
     private void chkShowDebugInfoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_chkShowDebugInfoActionPerformed
         TriangulationRepresentation.SHOW_DEBUG_INFO = chkShowDebugInfo.isSelected();
         this.repaint();
     }//GEN-LAST:event_chkShowDebugInfoActionPerformed
-    
+
     private void sliderMaxEdgesToRemoveStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_sliderMaxEdgesToRemoveStateChanged
         TriangulationRepresentation.MAX_EDGES_TO_REMOVE = sliderMaxEdgesToRemove.getValue();
         this.repaint();
     }//GEN-LAST:event_sliderMaxEdgesToRemoveStateChanged
-    
+
     private void chkMaxEdgesToRemoveActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_chkMaxEdgesToRemoveActionPerformed
         if ( chkMaxEdgesToRemove.isSelected() ) {
             sliderMaxEdgesToRemove.setEnabled(true);
@@ -1892,27 +1892,27 @@ public class VoronoiTest extends javax.swing.JFrame {
         }
         this.repaint();
     }//GEN-LAST:event_chkMaxEdgesToRemoveActionPerformed
-    
+
     private void chkShowInternalTrianglesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_chkShowInternalTrianglesActionPerformed
         TriangulationRepresentation.SHOW_INTERNAL_TRIANGLES = chkShowInternalTriangles.isSelected();
         this.repaint();
     }//GEN-LAST:event_chkShowInternalTrianglesActionPerformed
-    
+
     private void chkShowEdgeLengthsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_chkShowEdgeLengthsActionPerformed
         TriangulationRepresentation.SHOW_EDGE_LENGTHS = chkShowEdgeLengths.isSelected();
         this.repaint();
     }//GEN-LAST:event_chkShowEdgeLengthsActionPerformed
-    
+
     private void updateControls() {
         if ( optEdgeRemoval.isSelected() ) {
             TriangulationRepresentation trianglarrep = (TriangulationRepresentation) representation;
-            
+
             // Set slider lengths
             if ( trianglarrep.getMinLength()>0 &&trianglarrep.getMaxLength()>0 ) {
                 sliderLengthRestriction.setMinimum( trianglarrep.getMinLength()-1 );
                 sliderLengthRestriction.setMaximum( (int)(trianglarrep.getMaxLength()*1.25) );
             }
-            
+
             // Enable/disable slider, select new cutoff value
             TriangulationRepresentation.CalcCutOff calccutoff;
             if ( optNoLengthRestriction.isSelected() ) {
@@ -1938,7 +1938,7 @@ public class VoronoiTest extends javax.swing.JFrame {
                             sliderLengthRestriction.setMinimum( rep.getMinLength()-1 );
                             sliderLengthRestriction.setMaximum( (int)(rep.getMaxLength()*1.25) );
                         }
-                        
+
                         // Calculate value
                         int val = sliderLengthRestriction.getValue();
                         //updateLengthSlider(rep, val);
@@ -1956,10 +1956,10 @@ public class VoronoiTest extends javax.swing.JFrame {
                         double percentage = (double)sliderNormalisedLengthRestriction.getValue() / 100.0;
                         double min = rep.getMinLength();
                         double max = rep.getMaxLength();
-                        
+
                         // Calculate normalised length based off percentage
                         int val = (int)( percentage * (max-min) + min );
-                        
+
                         // Return value
                         updateLengthSlider(rep, val);
                         //updateNormalisedLengthSlider(rep, val);
@@ -2009,17 +2009,17 @@ public class VoronoiTest extends javax.swing.JFrame {
                 displayError("Unknown selection option");
                 return;
             }
-            
+
             // Set the appropriate cutoff calculator
             trianglarrep.setCalcCutOff(calccutoff);
-            
+
             // Repaint Panel
             this.repaint();
         } else {
             return;
         }
     }
-    
+
     private void updateLengthSlider(TriangulationRepresentation rep, int cutoff) {
         // Update sliders
         int min = rep.getMinLength();
@@ -2028,59 +2028,59 @@ public class VoronoiTest extends javax.swing.JFrame {
             sliderLengthRestriction.setMinimum( min-1 );
             sliderLengthRestriction.setMaximum( (int)(max*1.25) );
         }
-        
+
         // Set value
         sliderLengthRestriction.setValue(cutoff);
     }
-    
+
     private void updateNormalisedLengthSlider(TriangulationRepresentation rep, int cutoff) {
         // Get variables
         int min = rep.getMinLength();
         int max = rep.getMaxLength();
         if ( min<=0 && max<=0 ) return;
-        
+
         // Set slider position
         int percentage = (int)( (double)(cutoff - min) / (double)(max - min) * 100.0);
         sliderNormalisedLengthRestriction.setValue( percentage );
     }
-    
+
     private void optMaxEdgeOfSmallestTEdgeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_optMaxEdgeOfSmallestTEdgeActionPerformed
         updateControls();
     }//GEN-LAST:event_optMaxEdgeOfSmallestTEdgeActionPerformed
-    
+
     private void optMaxEdgeOfMinSpanningTreeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_optMaxEdgeOfMinSpanningTreeActionPerformed
         updateControls();
     }//GEN-LAST:event_optMaxEdgeOfMinSpanningTreeActionPerformed
-    
+
     private void sliderLengthRestrictionStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_sliderLengthRestrictionStateChanged
         // No need to updateControls() - just repaint
         this.repaint();
     }//GEN-LAST:event_sliderLengthRestrictionStateChanged
-    
+
     private void optUserLengthRestrictionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_optUserLengthRestrictionActionPerformed
         updateControls();
     }//GEN-LAST:event_optUserLengthRestrictionActionPerformed
-    
+
     private void optNoLengthRestrictionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_optNoLengthRestrictionActionPerformed
         updateControls();
     }//GEN-LAST:event_optNoLengthRestrictionActionPerformed
-    
+
     private void optEdgeRemovalActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_optEdgeRemovalActionPerformed
         // Set up new points/representation
         points = RepresentationFactory.convertPointsToTriangulationPoints(points);
         representation = RepresentationFactory.createTriangulationRepresentation();
-        
+
         // Update user selection
         enableEdgeRemovePanel( true );
         //optNoLengthRestriction.setSelected(true);
         //optNoLengthRestrictionActionPerformed(null);
         optApplyAboveMSTAndSmallestTEdgeInProportion.setSelected(true);
         optApplyAboveMSTAndSmallestTEdgeInProportionActionPerformed(null);
-        
+
         // Repaint panel
         this.repaint();
     }//GEN-LAST:event_optEdgeRemovalActionPerformed
-    
+
     private void enableEdgeRemovePanel(boolean flag) {
         optNoLengthRestriction.setEnabled( flag );
         optUserLengthRestriction.setEnabled( flag );
@@ -2102,7 +2102,7 @@ public class VoronoiTest extends javax.swing.JFrame {
             sliderMaxEdgesToRemove.setEnabled( flag );
         }
     }
-    
+
     private void sliderAreaCutOffToUseStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_sliderAreaCutOffToUseStateChanged
         if ( BoundaryProblemRepresentation.VORONOICELLAREA_CUTOFF!=sliderAreaCutOffToUse.getValue() ) {
             BoundaryProblemRepresentation.VORONOICELLAREA_CUTOFF = sliderAreaCutOffToUse.getValue();
@@ -2110,7 +2110,7 @@ public class VoronoiTest extends javax.swing.JFrame {
             this.repaint();
         }
     }//GEN-LAST:event_sliderAreaCutOffToUseStateChanged
-    
+
     private void optBoundaryEnhancedActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_optBoundaryEnhancedActionPerformed
         enableEdgeRemovePanel( false );
         BoundaryProblemRepresentation.MIN_ANGLE_TO_ALLOW = 0.0 / 180.0 * Math.PI;
@@ -2129,14 +2129,14 @@ public class VoronoiTest extends javax.swing.JFrame {
         representation = RepresentationFactory.createBoundaryProblemRepresentation();
         this.repaint();
     }//GEN-LAST:event_optBoundaryEnhancedActionPerformed
-    
+
     private void optVoronoiCellsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_optVoronoiCellsActionPerformed
         enableEdgeRemovePanel( false );
         points = RepresentationFactory.convertPointsToVoronoiCellPoints(points);
         representation = RepresentationFactory.createVoronoiCellRepresentation();
         this.repaint();
     }//GEN-LAST:event_optVoronoiCellsActionPerformed
-    
+
     private void optBoundaryUsingAngle30ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_optBoundaryUsingAngle30ActionPerformed
         enableEdgeRemovePanel( false );
         BoundaryProblemRepresentation.MIN_ANGLE_TO_ALLOW = 30.0 / 180.0 * Math.PI;
@@ -2146,7 +2146,7 @@ public class VoronoiTest extends javax.swing.JFrame {
         representation = RepresentationFactory.createBoundaryProblemRepresentation();
         this.repaint();
     }//GEN-LAST:event_optBoundaryUsingAngle30ActionPerformed
-    
+
     private void optBoundaryUsingAngle20ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_optBoundaryUsingAngle20ActionPerformed
         enableEdgeRemovePanel( false );
         BoundaryProblemRepresentation.MIN_ANGLE_TO_ALLOW = 20.0 / 180.0 * Math.PI;
@@ -2156,14 +2156,14 @@ public class VoronoiTest extends javax.swing.JFrame {
         representation = RepresentationFactory.createBoundaryProblemRepresentation();
         this.repaint();
     }//GEN-LAST:event_optBoundaryUsingAngle20ActionPerformed
-    
+
     private void optSimpleTriangulationActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_optSimpleTriangulationActionPerformed
         enableEdgeRemovePanel( false );
         points = RepresentationFactory.convertPointsToSimpleTriangulationPoints(points);
         representation = RepresentationFactory.createSimpleTriangulationRepresentation();
         this.repaint();
     }//GEN-LAST:event_optSimpleTriangulationActionPerformed
-    
+
     private void optBoundaryActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_optBoundaryActionPerformed
         enableEdgeRemovePanel( false );
         BoundaryProblemRepresentation.MIN_ANGLE_TO_ALLOW = 0.0 / 180.0 * Math.PI;
@@ -2173,24 +2173,24 @@ public class VoronoiTest extends javax.swing.JFrame {
         representation = RepresentationFactory.createBoundaryProblemRepresentation();
         this.repaint();
     }//GEN-LAST:event_optBoundaryActionPerformed
-    
+
     private void optNoneActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_optNoneActionPerformed
         enableEdgeRemovePanel( false );
         points = RepresentationFactory.convertPointsToVPoints(points);
         representation = null;
         this.repaint();
     }//GEN-LAST:event_optNoneActionPerformed
-    
+
     private void chkShowPointCoordinatesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_chkShowPointCoordinatesActionPerformed
         SHOW_POINT_COORDINATES = chkShowPointCoordinates.isSelected();
         this.repaint();
     }//GEN-LAST:event_chkShowPointCoordinatesActionPerformed
-    
+
     private void chkShowCircleEventsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_chkShowCircleEventsActionPerformed
         SHOW_CIRCLEEVENTS = chkShowCircleEvents.isSelected();
         this.repaint();
     }//GEN-LAST:event_chkShowCircleEventsActionPerformed
-    
+
     private void chkShowTreeStructureActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_chkShowTreeStructureActionPerformed
         if ( chkShowTreeStructure.isSelected() ) {
             if ( treedialog==null ) {
@@ -2206,7 +2206,7 @@ public class VoronoiTest extends javax.swing.JFrame {
         }
         this.repaint();
     }//GEN-LAST:event_chkShowTreeStructureActionPerformed
-    
+
     private void chkShowSweeplineActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_chkShowSweeplineActionPerformed
         SHOW_INTERACTIVE_SWEEPLINE = chkShowSweepline.isSelected();
         if ( chkShowSweepline.isSelected() ) {
@@ -2217,7 +2217,7 @@ public class VoronoiTest extends javax.swing.JFrame {
         }
         this.repaint();
     }//GEN-LAST:event_chkShowSweeplineActionPerformed
-    
+
     private void btnClearPointsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnClearPointsActionPerformed
         // Clear and save the points
         points.clear();
@@ -2227,16 +2227,16 @@ public class VoronoiTest extends javax.swing.JFrame {
         } catch ( IOException e2 ) {
             displayError(e2);
         }
-        
+
         // Repaint
         this.repaint();
     }//GEN-LAST:event_btnClearPointsActionPerformed
-    
+
     private void btnTestSuiteFormActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnTestSuiteFormActionPerformed
         TestSuite form = new TestSuite(false, this);
         form.setVisible(true);
     }//GEN-LAST:event_btnTestSuiteFormActionPerformed
-    
+
     private void displayError(String message) {
     	if(true)return;
         JOptionPane.showMessageDialog(this, message, "Error", JOptionPane.ERROR_MESSAGE);
@@ -2245,7 +2245,7 @@ public class VoronoiTest extends javax.swing.JFrame {
     	if(true)return;
         JOptionPane.showMessageDialog(parent, message, "Error", JOptionPane.ERROR_MESSAGE);
     }
-    
+
     private void displayError(Throwable e) {
     	if(true)return;
         e.printStackTrace();
@@ -2256,7 +2256,7 @@ public class VoronoiTest extends javax.swing.JFrame {
         e.printStackTrace();
         JOptionPane.showMessageDialog(parent, e.getMessage(), e.getClass().getName(), JOptionPane.ERROR_MESSAGE);
     }
-    
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnClearPoints;
     private javax.swing.JButton btnExit;
@@ -2370,31 +2370,31 @@ public class VoronoiTest extends javax.swing.JFrame {
     private javax.swing.JLabel txtL2Norm;
     private javax.swing.JTextField txtLetter;
     // End of variables declaration//GEN-END:variables
-    
+
     public class TestRepresentationWrapper implements RepresentationInterface {
-        
+
         /* ***************************************************** */
         // Variables
-        
+
         private final ArrayList<VPoint> circleevents = new ArrayList<VPoint>();
-        
+
         private RepresentationInterface innerrepresentation = null;
-        
+
         /* ***************************************************** */
         // Data/Representation Interface Method
-        
+
         // Executed before the algorithm begins to process (can be used to
         //   initialise any data structures required)
         public void beginAlgorithm(Collection<VPoint> points) {
             // Reset the triangle array list
             circleevents.clear();
-            
+
             // Call the inner representation
             if ( innerrepresentation!=null ) {
                 innerrepresentation.beginAlgorithm(points);
             }
         }
-        
+
         // Called to record that a vertex has been found
         public void siteEvent( VLinkedNode n1 , VLinkedNode n2 , VLinkedNode n3 ) {
             // Call the inner representation
@@ -2405,13 +2405,13 @@ public class VoronoiTest extends javax.swing.JFrame {
         public void circleEvent( VLinkedNode n1 , VLinkedNode n2 , VLinkedNode n3 , int circle_x , int circle_y ) {
             // Add the circle event
             circleevents.add( new VPoint(circle_x, circle_y) );
-            
+
             // Call the inner representation
             if ( innerrepresentation!=null ) {
                 innerrepresentation.circleEvent(n1, n2, n3, circle_x, circle_y);
             }
         }
-        
+
         // Called when the algorithm has finished processing
         public void endAlgorithm(Collection<VPoint> points, int lastsweeplineposition, VLinkedNode headnode) {
             // Call the inner representation
@@ -2419,7 +2419,7 @@ public class VoronoiTest extends javax.swing.JFrame {
                 innerrepresentation.endAlgorithm(points, lastsweeplineposition, headnode);
             }
         }
-        
+
         /* ***************************************************** */
     }
 }

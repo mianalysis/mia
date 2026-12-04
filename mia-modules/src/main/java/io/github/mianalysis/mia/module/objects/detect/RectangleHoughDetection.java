@@ -23,6 +23,7 @@ import io.github.mianalysis.mia.object.coordinates.volume.SpatCal;
 import io.github.mianalysis.mia.object.coordinates.volume.VolumeType;
 import io.github.mianalysis.mia.object.image.Image;
 import io.github.mianalysis.mia.object.image.ImageFactory;
+import io.github.mianalysis.mia.object.image.renderer.OverlayToggleKeyListener;
 import io.github.mianalysis.mia.object.measurements.Measurement;
 import io.github.mianalysis.mia.object.parameters.Parameters;
 import io.github.mianalysis.mia.object.parameters.SeparatorP;
@@ -41,7 +42,7 @@ import io.github.mianalysis.mia.process.imagej.IntensityMinMax;
 public class RectangleHoughDetection extends AbstractHoughDetection {
 
 	/**
-	* 
+	*
 	*/
     public static final String RANGE_SEPARATOR = "Parameter ranges";
     public static final String X_RANGE = "X range (px)";
@@ -151,6 +152,7 @@ public class RectangleHoughDetection extends AbstractHoughDetection {
                             IntensityMinMax.run(showIpl, true);
                             showIpl.setTitle("Accumulator");
                             showIpl.show();
+                            showIpl.getWindow().addKeyListener(new OverlayToggleKeyListener(showIpl));
                         }
                     }
 

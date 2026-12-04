@@ -36,6 +36,7 @@ import io.github.mianalysis.mia.object.coordinates.volume.PointOutOfRangeExcepti
 import io.github.mianalysis.mia.object.coordinates.volume.SpatCal;
 import io.github.mianalysis.mia.object.coordinates.volume.VolumeType;
 import io.github.mianalysis.mia.object.image.Image;
+import io.github.mianalysis.mia.object.image.renderer.OverlayToggleKeyListener;
 import io.github.mianalysis.mia.object.measurements.Measurement;
 import io.github.mianalysis.mia.object.parameters.BooleanP;
 import io.github.mianalysis.mia.object.parameters.ChoiceP;
@@ -82,7 +83,7 @@ import io.github.mianalysis.mia.process.skeleton.BreakFixer;
 public class RidgeDetection extends Module {
 
     /**
-    * 
+    *
     */
     public static final String INPUT_SEPARATOR = "Image input/object output";
 
@@ -101,7 +102,7 @@ public class RidgeDetection extends Module {
     public static final String OUTPUT_OBJECTS = "Output objects";
 
     /**
-    * 
+    *
     */
     public static final String DETECTION_SEPARATOR = "Detection settings";
 
@@ -174,7 +175,7 @@ public class RidgeDetection extends Module {
     public static final String OVERLAP_MODE = "Overlap mode";
 
     /**
-    * 
+    *
     */
     public static final String REFINEMENT_SEPARATOR = "Refinement settings";
 
@@ -191,7 +192,7 @@ public class RidgeDetection extends Module {
     public static final String MAX_LENGTH = "Maximum length";
 
     /**
-    * 
+    *
     */
     public static final String JOIN_AT_JUNCTIONS = "Join at junctions";
 
@@ -404,7 +405,7 @@ public class RidgeDetection extends Module {
 
                 if (applyWidthToOutput)
                     addPointWidth(outputObject, x[i], y[i], z, halfWidth);
-                
+
             }
         }
     }
@@ -600,6 +601,7 @@ public class RidgeDetection extends Module {
             AddObjectFill.addOverlay(dispIpl, outputObjects, colours, false, true);
 
             dispIpl.show();
+            dispIpl.getWindow().addKeyListener(new OverlayToggleKeyListener(dispIpl));
 
         }
 
@@ -740,8 +742,8 @@ public class RidgeDetection extends Module {
     }
 
     @Override
-    public ObjMetadataRefs updateAndGetObjectMetadataRefs() {  
-	return null; 
+    public ObjMetadataRefs updateAndGetObjectMetadataRefs() {
+	return null;
     }
 
     @Override

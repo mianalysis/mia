@@ -32,6 +32,7 @@ import io.github.mianalysis.mia.object.Objs;
 import io.github.mianalysis.mia.object.Workspace;
 import io.github.mianalysis.mia.object.coordinates.Point;
 import io.github.mianalysis.mia.object.image.Image;
+import io.github.mianalysis.mia.object.image.renderer.OverlayToggleKeyListener;
 import io.github.mianalysis.mia.object.measurements.Measurement;
 import io.github.mianalysis.mia.object.parameters.BooleanP;
 import io.github.mianalysis.mia.object.parameters.ChildObjectsP;
@@ -66,7 +67,7 @@ import io.github.mianalysis.mia.process.string.CommaSeparatedStringInterpreter;
 public class FilterObjects extends Module implements ActionListener {
 
 	/**
-	* 
+	*
 	*/
     public static final String INPUT_SEPARATOR = "Object input";
 
@@ -83,7 +84,7 @@ public class FilterObjects extends Module implements ActionListener {
 
 
 	/**
-	* 
+	*
 	*/
     public static final String FILTER_SEPARATOR = "Object filtering";
 
@@ -454,6 +455,7 @@ public class FilterObjects extends Module implements ActionListener {
         if (image != null) {
             ipl = image.getImagePlus().duplicate();
             ipl.show();
+            ipl.getWindow().addKeyListener(new OverlayToggleKeyListener(ipl));
         }
 
         showOptionsPanel();
@@ -510,7 +512,7 @@ public class FilterObjects extends Module implements ActionListener {
     @Override
     public String getDescription() {
         return "DEPRECATED:  Please use individual filter modules instead (e.g. \""+new FilterByMeasurement(null).getName()+"\").<br><br>"
-        
+
         +"Filter an object collection based on a variety of properties.  Objects that satisfy the relevant condition can be removed from the input collection, moved to another collection (and removed from the input collection) or simply counted (but retained in the input collection).";
     }
 
@@ -777,8 +779,8 @@ Workspace workspace = null;
     }
 
     @Override
-    public ObjMetadataRefs updateAndGetObjectMetadataRefs() {  
-	return null; 
+    public ObjMetadataRefs updateAndGetObjectMetadataRefs() {
+	return null;
     }
 
     @Override

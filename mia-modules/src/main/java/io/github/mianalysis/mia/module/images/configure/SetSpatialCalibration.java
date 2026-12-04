@@ -16,7 +16,7 @@ import io.github.mianalysis.mia.module.Modules;
 import io.github.mianalysis.mia.object.Obj;
 import io.github.mianalysis.mia.object.Workspace;
 import io.github.mianalysis.mia.object.image.Image;
-import io.github.mianalysis.mia.object.image.ImageFactory;
+import io.github.mianalysis.mia.object.image.renderer.OverlayToggleKeyListener;
 import io.github.mianalysis.mia.object.measurements.Measurement;
 import io.github.mianalysis.mia.object.parameters.BooleanP;
 import io.github.mianalysis.mia.object.parameters.ChoiceP;
@@ -45,7 +45,7 @@ import io.github.mianalysis.mia.object.units.SpatialUnit;
 public class SetSpatialCalibration extends Module {
 
 	/**
-	* 
+	*
 	*/
     public static final String INPUT_SEPARATOR = "Image input";
 
@@ -56,7 +56,7 @@ public class SetSpatialCalibration extends Module {
 
 
 	/**
-	* 
+	*
 	*/
     public static final String CALIBRATION_SEPARATOR = "Calibration controls";
 
@@ -67,7 +67,7 @@ public class SetSpatialCalibration extends Module {
 
 
 	/**
-	* 
+	*
 	*/
     public static final String PD_SEPARATOR = "Physical distance controls";
     public static final String PD_SOURCE = "Physical distance (PD) source";
@@ -81,7 +81,7 @@ public class SetSpatialCalibration extends Module {
 
 
 	/**
-	* 
+	*
 	*/
     public static final String ID_SEPARATOR = "Image distance controls";
     public static final String ID_SOURCE = "Image distance (ID) source";
@@ -160,6 +160,7 @@ public class SetSpatialCalibration extends Module {
         if (showImage) {
             dispIpl = image.getImagePlus().duplicate();
             dispIpl.show();
+            dispIpl.getWindow().addKeyListener(new OverlayToggleKeyListener(dispIpl));
         }
 
         JFrame frame = new JFrame();
@@ -407,8 +408,8 @@ return null;
     }
 
     @Override
-    public ObjMetadataRefs updateAndGetObjectMetadataRefs() {  
-	return null; 
+    public ObjMetadataRefs updateAndGetObjectMetadataRefs() {
+	return null;
     }
 
     @Override

@@ -41,6 +41,7 @@ import io.github.mianalysis.mia.object.coordinates.volume.PointOutOfRangeExcepti
 import io.github.mianalysis.mia.object.coordinates.volume.SpatCal;
 import io.github.mianalysis.mia.object.coordinates.volume.VolumeType;
 import io.github.mianalysis.mia.object.image.Image;
+import io.github.mianalysis.mia.object.image.renderer.OverlayToggleKeyListener;
 import io.github.mianalysis.mia.object.measurements.Measurement;
 import io.github.mianalysis.mia.object.parameters.BooleanP;
 import io.github.mianalysis.mia.object.parameters.ChoiceP;
@@ -76,7 +77,7 @@ import io.github.mianalysis.mia.process.imagej.IntensityMinMax;
 public class RunTrackMate extends Module {
 
 	/**
-	* 
+	*
 	*/
     public static final String INPUT_SEPARATOR = "Image input, object output";
 
@@ -92,7 +93,7 @@ public class RunTrackMate extends Module {
 
 
 	/**
-	* 
+	*
 	*/
     public static final String SPOT_SEPARATOR = "Spot detection";
 
@@ -128,7 +129,7 @@ public class RunTrackMate extends Module {
 
 
 	/**
-	* 
+	*
 	*/
     public static final String TRACK_SEPARATOR = "Spot tracking";
 
@@ -230,7 +231,7 @@ public class RunTrackMate extends Module {
 
         switch (trackingMethod) {
             case TrackingMethods.KALMAN:
-                settings.trackerFactory = new KalmanTrackerFactory();                
+                settings.trackerFactory = new KalmanTrackerFactory();
                 settings.trackerSettings = settings.trackerFactory.getDefaultSettings();
                 settings.trackerSettings.put(TrackerKeys.KEY_LINKING_MAX_DISTANCE, initialSearchRadius);
                 settings.trackerSettings.put(TrackerKeys.KEY_GAP_CLOSING_MAX_FRAME_GAP, maxFrameGap);
@@ -422,6 +423,7 @@ public class RunTrackMate extends Module {
 
         // Displaying the overlay
         ipl.show();
+        ipl.getWindow().addKeyListener(new OverlayToggleKeyListener(ipl));
 
     }
 
@@ -664,8 +666,8 @@ Workspace workspace = null;
     }
 
     @Override
-    public ObjMetadataRefs updateAndGetObjectMetadataRefs() {  
-	return null; 
+    public ObjMetadataRefs updateAndGetObjectMetadataRefs() {
+	return null;
     }
 
     @Override

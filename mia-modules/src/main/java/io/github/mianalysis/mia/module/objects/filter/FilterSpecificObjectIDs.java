@@ -29,6 +29,7 @@ import io.github.mianalysis.mia.object.Obj;
 import io.github.mianalysis.mia.object.Objs;
 import io.github.mianalysis.mia.object.Workspace;
 import io.github.mianalysis.mia.object.image.Image;
+import io.github.mianalysis.mia.object.image.renderer.OverlayToggleKeyListener;
 import io.github.mianalysis.mia.object.parameters.BooleanP;
 import io.github.mianalysis.mia.object.parameters.InputImageP;
 import io.github.mianalysis.mia.object.parameters.Parameters;
@@ -56,7 +57,7 @@ import io.github.mianalysis.mia.process.string.CommaSeparatedStringInterpreter;
 public class FilterSpecificObjectIDs extends AbstractObjectFilter implements ActionListener {
 
     /**
-    * 
+    *
     */
     public static final String FILTER_SEPARATOR = "Object filtering";
 
@@ -142,6 +143,7 @@ public class FilterSpecificObjectIDs extends AbstractObjectFilter implements Act
         if (image != null) {
             ipl = image.getImagePlus().duplicate();
             ipl.show();
+            ipl.getWindow().addKeyListener(new OverlayToggleKeyListener(ipl));
         }
 
         showOptionsPanel();

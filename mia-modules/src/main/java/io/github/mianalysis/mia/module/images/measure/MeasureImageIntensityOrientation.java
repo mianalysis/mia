@@ -29,6 +29,7 @@ import io.github.mianalysis.mia.module.inputoutput.abstrakt.AbstractSaver;
 import io.github.mianalysis.mia.object.Workspace;
 import io.github.mianalysis.mia.object.image.Image;
 import io.github.mianalysis.mia.object.image.ImageFactory;
+import io.github.mianalysis.mia.object.image.renderer.OverlayToggleKeyListener;
 import io.github.mianalysis.mia.object.measurements.Measurement;
 import io.github.mianalysis.mia.object.parameters.BooleanP;
 import io.github.mianalysis.mia.object.parameters.ChoiceP;
@@ -71,72 +72,72 @@ public class MeasureImageIntensityOrientation extends AbstractSaver {
     private static final int histHeight = 400;
 
     /**
-    * 
+    *
     */
     public static final String INPUT_SEPARATOR = "Image input/output";
 
     /**
-    * 
+    *
     */
     public static final String INPUT_IMAGE = "Input image";
 
     /**
-    * 
+    *
     */
     public static final String OUTPUT_ORIENTATION_MAP = "Output orientation map";
 
     /**
-    * 
+    *
     */
     public static final String ORIENTATION_MAP_NAME = "Orientation map name";
 
     /**
-    * 
+    *
     */
     public static final String ORIENTATION_SEPARATOR = "Orientation controls";
 
     /**
-    * 
+    *
     */
     public static final String METHOD = "Method";
 
     /**
-    * 
+    *
     */
     public static final String NUMBER_OF_BINS = "Number of bins";
 
     /**
-    * 
+    *
     */
     public static final String HISTOGRAM_START = "Histogram start (°)";
 
     /**
-    * 
+    *
     */
     public static final String HISTOGRAM_END = "Histogram end (°)";
 
     /**
-    * 
+    *
     */
     public static final String MEASUREMENT_SEPARATOR = "Measurement controls";
 
     /**
-    * 
+    *
     */
     public static final String INCLUDE_BIN_RANGE_IN_NAME = "Include bin range in name";
 
     /**
-    * 
+    *
     */
     public static final String INCLUDE_BIN_NUMBER_IN_NAME = "Include number of bins in name";
 
     /**
-    * 
+    *
     */
     public static final String HISTOGRAM_SEPARATOR = "Histogram saving controls";
 
     /**
-    * 
+    *
     */
     public static final String SAVE_HISTOGRAM = "Save histogram";
 
@@ -207,7 +208,7 @@ public class MeasureImageIntensityOrientation extends AbstractSaver {
      * histogram, thus allowing a single fit to be created for the whole stack. The
      * input Directionality_ object will be updated such that it only contains the
      * merged histogram.
-     * 
+     *
      * @param directionality Input Directionality_ object which has already
      *                       processed images
      */
@@ -312,6 +313,7 @@ public class MeasureImageIntensityOrientation extends AbstractSaver {
         ImageProcessor ip = new FloatProcessor(n, 1, counts, null);
         ImagePlus imp = new ImagePlus("", ip);
         imp.show();
+        imp.getWindow().addKeyListener(new OverlayToggleKeyListener(imp));
         ImageStatistics stats = new StackStatistics(imp, bins.length, bins[0], bins[bins.length - 1]);
         ImagePlus histIpl = new HistogramWindow("Histogram", imp, stats).getImagePlus();
 
@@ -323,11 +325,11 @@ public class MeasureImageIntensityOrientation extends AbstractSaver {
         JFrame frame = directionality.plotResults();
         frame.setUndecorated(true);
         frame.setPreferredSize(new Dimension(histWidth, histHeight));
-        frame.pack();        
+        frame.pack();
         frame.setLocation(Integer.MAX_VALUE, Integer.MAX_VALUE);
-        frame.setVisible(true);        
+        frame.setVisible(true);
 
-        BufferedImage img = new BufferedImage(frame.getWidth(), frame.getHeight(), BufferedImage.TYPE_INT_RGB);        
+        BufferedImage img = new BufferedImage(frame.getWidth(), frame.getHeight(), BufferedImage.TYPE_INT_RGB);
         try {
             // This pause helps ensure the frame has rendered
             Thread.sleep(5);
@@ -335,11 +337,11 @@ public class MeasureImageIntensityOrientation extends AbstractSaver {
             e.printStackTrace();
         }
         frame.paint(img.getGraphics());
-        
+
         ImagePlus histIpl = new ImagePlus("Histogram", img);
 
         frame.dispose();
-        
+
         return ImageFactory.createImage("Histogram", histIpl);
 
     }
@@ -375,7 +377,7 @@ public class MeasureImageIntensityOrientation extends AbstractSaver {
         String appendSeriesMode = parameters.getValue(APPEND_SERIES_MODE, workspace);
         String appendDateTimeMode = parameters.getValue(APPEND_DATETIME_MODE, workspace);
         String suffix = parameters.getValue(SAVE_SUFFIX, workspace);
-        
+
         Image inputImage = workspace.getImage(inputImageName);
         ImagePlus inputImagePlus = inputImage.getImagePlus();
 
@@ -584,8 +586,8 @@ public class MeasureImageIntensityOrientation extends AbstractSaver {
     }
 
     @Override
-    public ObjMetadataRefs updateAndGetObjectMetadataRefs() {  
-	return null; 
+    public ObjMetadataRefs updateAndGetObjectMetadataRefs() {
+	return null;
     }
 
     @Override

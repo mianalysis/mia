@@ -40,6 +40,7 @@ import io.github.mianalysis.mia.object.Objs;
 import io.github.mianalysis.mia.object.Workspace;
 import io.github.mianalysis.mia.object.coordinates.volume.CoordinateSet;
 import io.github.mianalysis.mia.object.coordinates.volume.VolumeType;
+import io.github.mianalysis.mia.object.image.renderer.OverlayToggleKeyListener;
 import io.github.mianalysis.mia.object.imagej.LUTs;
 import io.github.mianalysis.mia.object.parameters.BooleanP;
 import io.github.mianalysis.mia.object.parameters.ChoiceP;
@@ -90,7 +91,7 @@ import io.github.mianalysis.mia.process.exceptions.IntegerOverflowException;
 public class SingleClassCluster extends Module {
 
     /**
-    * 
+    *
     */
     public static final String INPUT_SEPARATOR = "Object input/output";
 
@@ -110,7 +111,7 @@ public class SingleClassCluster extends Module {
     public static final String APPLY_VOLUME = "Apply volume";
 
     /**
-    * 
+    *
     */
     public static final String CLUSTER_SEPARATOR = "Cluster controls";
 
@@ -406,6 +407,7 @@ public class SingleClassCluster extends Module {
             dispIpl.setPosition(1, 1, 1);
             dispIpl.updateChannelAndDraw();
             dispIpl.show();
+            dispIpl.getWindow().addKeyListener(new OverlayToggleKeyListener(dispIpl));
         }
 
         return Status.PASS;

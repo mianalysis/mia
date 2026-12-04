@@ -103,6 +103,9 @@ import io.github.mianalysis.mia.object.Obj;
 import io.github.mianalysis.mia.object.Objs;
 import io.github.mianalysis.mia.object.Workspace;
 import io.github.mianalysis.mia.object.coordinates.volume.VolumeType;
+import io.github.mianalysis.mia.object.image.renderer.OverlayToggleKeyListener;
+import io.github.mianalysis.mia.object.imagej.LUTs;
+import io.github.mianalysis.mia.object.measurements.Measurement;
 import io.github.mianalysis.mia.object.parameters.BooleanP;
 import io.github.mianalysis.mia.object.parameters.ChoiceP;
 import io.github.mianalysis.mia.object.parameters.InputObjectsP;
@@ -122,8 +125,6 @@ import io.github.mianalysis.mia.object.refs.collections.ParentChildRefs;
 import io.github.mianalysis.mia.object.refs.collections.PartnerRefs;
 import io.github.mianalysis.mia.object.system.Status;
 import io.github.mianalysis.mia.process.ColourFactory;
-import io.github.mianalysis.mia.object.imagej.LUTs;
-import io.github.mianalysis.mia.object.measurements.Measurement;
 
 /**
  * Relate objects of two classes based on spatial proximity or overlap. With
@@ -140,7 +141,7 @@ import io.github.mianalysis.mia.object.measurements.Measurement;
 public class RelateManyToMany extends Module {
 
     /**
-    * 
+    *
     */
     public static final String INPUT_SEPARATOR = "Objects input/output";
 
@@ -183,7 +184,7 @@ public class RelateManyToMany extends Module {
     public static final String OUTPUT_OBJECTS_NAME = "Output cluster objects";
 
     /**
-    * 
+    *
     */
     public static final String SPATIAL_LINKING_SEPARATOR = "Spatial linking settings";
 
@@ -231,7 +232,7 @@ public class RelateManyToMany extends Module {
     public static final String ACCEPT_ALL_INSIDE = "Accept all fully enclosed objects";
 
     /**
-    * 
+    *
     */
     public static final String THRESHOLD_MODE = "Threshold mode";
     public static final String MINIMUM_OVERLAP_PC_1 = "Minimum overlap of object 1 (%)";
@@ -240,17 +241,17 @@ public class RelateManyToMany extends Module {
     public static final String LOWER_OVERLAP_PC = "Lower overlap threshold (%)";
 
     /**
-    * 
+    *
     */
     public static final String IGNORE_EDGES_XY = "Ignore XY edges";
 
     /**
-     * 
+     *
      */
     public static final String IGNORE_EDGES_Z = "Ignore Z edges";
 
     /**
-    * 
+    *
     */
     public static final String ADDITIONAL_MEASUREMENTS_SEPARATOR = "Additional measurement settings";
 
@@ -656,6 +657,7 @@ public class RelateManyToMany extends Module {
                 dispIpl.setPosition(1, 1, 1);
                 dispIpl.updateChannelAndDraw();
                 dispIpl.show();
+                dispIpl.getWindow().addKeyListener(new OverlayToggleKeyListener(dispIpl));
 
                 if (objectSourceMode.equals(ObjectSourceModes.DIFFERENT_CLASSES)) {
                     // Generating colours
@@ -665,6 +667,7 @@ public class RelateManyToMany extends Module {
                     dispIpl.setPosition(1, 1, 1);
                     dispIpl.updateChannelAndDraw();
                     dispIpl.show();
+                    dispIpl.getWindow().addKeyListener(new OverlayToggleKeyListener(dispIpl));
                 }
             }
         }

@@ -1,14 +1,10 @@
 package io.github.mianalysis.mia.module.images.transform;
 
-import java.io.UnsupportedEncodingException;
-import java.net.URLDecoder;
 import java.util.HashMap;
 
 import org.scijava.Priority;
 import org.scijava.plugin.Plugin;
 
-import ij.IJ;
-import ij.ImagePlus;
 import io.github.mianalysis.mia.MIA;
 import io.github.mianalysis.mia.module.Categories;
 import io.github.mianalysis.mia.module.Category;
@@ -16,7 +12,6 @@ import io.github.mianalysis.mia.module.Module;
 import io.github.mianalysis.mia.module.Modules;
 import io.github.mianalysis.mia.module.images.configure.SetLookupTable;
 import io.github.mianalysis.mia.object.Workspace;
-import io.github.mianalysis.mia.object.Workspaces;
 import io.github.mianalysis.mia.object.image.Image;
 import io.github.mianalysis.mia.object.image.ImageFactory;
 import io.github.mianalysis.mia.object.image.ImageType;
@@ -56,40 +51,40 @@ import net.imglib2.view.Views;
  */
 
 /**
-* 
+*
 */
 @Plugin(type = Module.class, priority = Priority.LOW, visible = true)
 public class ProjectImage<T extends RealType<T> & NativeType<T>> extends Module {
 
 	/**
-	* 
+	*
 	*/
     public static final String INPUT_SEPARATOR = "Image input/output";
 
 	/**
-	* 
+	*
 	*/
     public static final String INPUT_IMAGE = "Input image";
 
 	/**
-	* 
+	*
 	*/
     public static final String OUTPUT_IMAGE = "Output image";
 
 	/**
-	* 
+	*
 	*/
     public static final String PROJECTION_SEPARATOR = "Image projection";
     // public static final String AXIS_1 = "Axis 2";
     // public static final String AXIS_2 = "Axis 1";
 
 	/**
-	* 
+	*
 	*/
     public static final String PROJECTION_AXIS = "Projection axis";
 
 	/**
-	* 
+	*
 	*/
     public static final String PROJECTION_MODE = "Projection mode";
 
@@ -193,7 +188,7 @@ public class ProjectImage<T extends RealType<T> & NativeType<T>> extends Module 
     public static <T extends RealType<T> & NativeType<T>> Image project(Image inputImage, String outputImageName,
             String projectionAxis, String projectionMode) {
         ImgPlus<T> img = inputImage.getImgPlus();
-        
+
         // Getting key axis indices
         // AxisType xType = getAxis(outputXAxis);
         // AxisType yType = getAxis(outputYAxis);
@@ -258,7 +253,7 @@ public class ProjectImage<T extends RealType<T> & NativeType<T>> extends Module 
         // Apply transformation
         UnaryComputerOp mean_op = (UnaryComputerOp) ops.op(getProjection(projectionMode), img);
         ops.transform().project(proj, perm, mean_op, 2);
-        
+
         // Update axes
         int dOut = 0;
         for (int dIn = 0; dIn < img.numDimensions(); dIn++) {
@@ -274,11 +269,11 @@ public class ProjectImage<T extends RealType<T> & NativeType<T>> extends Module 
         proj.setAxis(axOut, proj.numDimensions() - 1);
 
         Image projectedImage = ImageFactory.createImage(outputImageName, proj, ImageType.IMAGEPLUS);
-        
+
         SetLookupTable.copyLUTFromImage(projectedImage,inputImage);
-        
+
         dcImage.shutdown();
-        
+
         return projectedImage;
 
     }
@@ -475,8 +470,8 @@ public class ProjectImage<T extends RealType<T> & NativeType<T>> extends Module 
     }
 
     @Override
-    public ObjMetadataRefs updateAndGetObjectMetadataRefs() {  
-	return null; 
+    public ObjMetadataRefs updateAndGetObjectMetadataRefs() {
+	return null;
     }
 
     @Override

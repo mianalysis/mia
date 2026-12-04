@@ -17,6 +17,7 @@ import io.github.mianalysis.mia.object.Obj;
 import io.github.mianalysis.mia.object.Objs;
 import io.github.mianalysis.mia.object.Workspace;
 import io.github.mianalysis.mia.object.image.Image;
+import io.github.mianalysis.mia.object.image.renderer.OverlayToggleKeyListener;
 import io.github.mianalysis.mia.object.parameters.BooleanP;
 import io.github.mianalysis.mia.object.parameters.InputImageP;
 import io.github.mianalysis.mia.object.parameters.InputObjectsP;
@@ -68,7 +69,7 @@ import io.github.mianalysis.mia.process.imagej.IntensityMinMax;
 public class FitActiveContours extends Module {
 
     /**
-    * 
+    *
     */
     public static final String IMAGE_SEPARATOR = "Image input";
 
@@ -81,7 +82,7 @@ public class FitActiveContours extends Module {
     public static final String INPUT_IMAGE = "Input image";
 
     /**
-    * 
+    *
     */
     public static final String OBJECTS_SEPARATOR = "Objects input/output";
 
@@ -106,7 +107,7 @@ public class FitActiveContours extends Module {
     public static final String OUTPUT_OBJECTS = "Output objects";
 
     /**
-    * 
+    *
     */
     public static final String ENERGY_SEPARATOR = "Energy terms";
 
@@ -161,7 +162,7 @@ public class FitActiveContours extends Module {
     public static final String BALLOON_ENERGY = "Balloon energy contribution";
 
     /**
-    * 
+    *
     */
     public static final String OPTIMISATION_SEPARATOR = "Optimisation controls";
     public static final String SEARCH_RADIUS = "Search radius (px)";
@@ -184,7 +185,7 @@ public class FitActiveContours extends Module {
     public static final String MOTION_THRESHOLD_PX = "Motion threshold (px)";
 
     /**
-    * 
+    *
     */
     public static final String MISCELLANEOUS_SEPARATOR = "Miscellaneous";
 
@@ -256,8 +257,10 @@ public class FitActiveContours extends Module {
         gridOverlay.setNodeRadius(2);
         ImagePlus dispIpl = new Duplicator().run(inputImagePlus);
         IntensityMinMax.run(dispIpl, true);
-        if (showContoursRealtime)
+        if (showContoursRealtime) {
             dispIpl.show();
+            dispIpl.getWindow().addKeyListener(new OverlayToggleKeyListener(dispIpl));
+        }
 
         // Iterating over all objects
         int count = 1;

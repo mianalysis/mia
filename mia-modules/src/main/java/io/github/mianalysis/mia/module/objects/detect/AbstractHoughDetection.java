@@ -15,6 +15,7 @@ import io.github.mianalysis.mia.module.visualise.overlays.AddObjectOutline;
 import io.github.mianalysis.mia.object.Objs;
 import io.github.mianalysis.mia.object.Workspace;
 import io.github.mianalysis.mia.object.image.Image;
+import io.github.mianalysis.mia.object.image.renderer.OverlayToggleKeyListener;
 import io.github.mianalysis.mia.object.parameters.BooleanP;
 import io.github.mianalysis.mia.object.parameters.ChoiceP;
 import io.github.mianalysis.mia.object.parameters.InputImageP;
@@ -118,6 +119,7 @@ public abstract class AbstractHoughDetection extends Module {
         dispIpl.setPosition(1, 1, 1);
         dispIpl.updateChannelAndDraw();
         dispIpl.show();
+        dispIpl.getWindow().addKeyListener(new OverlayToggleKeyListener(dispIpl));
 
     }
 
@@ -219,8 +221,8 @@ public abstract class AbstractHoughDetection extends Module {
     }
 
     @Override
-    public ObjMetadataRefs updateAndGetObjectMetadataRefs() {  
-	return null; 
+    public ObjMetadataRefs updateAndGetObjectMetadataRefs() {
+	return null;
     }
 
     @Override

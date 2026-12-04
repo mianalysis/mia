@@ -24,6 +24,7 @@ import io.github.mianalysis.mia.object.Objs;
 import io.github.mianalysis.mia.object.Workspace;
 import io.github.mianalysis.mia.object.coordinates.volume.VolumeType;
 import io.github.mianalysis.mia.object.image.Image;
+import io.github.mianalysis.mia.object.image.renderer.OverlayToggleKeyListener;
 import io.github.mianalysis.mia.object.imagej.LUTs;
 import io.github.mianalysis.mia.object.parameters.InputObjectsP;
 import io.github.mianalysis.mia.object.parameters.Parameters;
@@ -40,7 +41,7 @@ import io.github.mianalysis.mia.process.ColourFactory;
 
 public abstract class AbstractObjectTracking extends Module {
     /**
-    * 
+    *
     */
     public static final String INPUT_SEPARATOR = "Object input/output";
 
@@ -197,6 +198,7 @@ public abstract class AbstractObjectTracking extends Module {
         ipl.setLut(LUTs.Random(true));
         ipl.updateChannelAndDraw();
         ipl.show();
+        ipl.getWindow().addKeyListener(new OverlayToggleKeyListener(ipl));
 
     }
 

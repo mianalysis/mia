@@ -16,10 +16,10 @@ import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JTextField;
 
-import com.drew.lang.annotations.Nullable;
-
 import org.scijava.Priority;
 import org.scijava.plugin.Plugin;
+
+import com.drew.lang.annotations.Nullable;
 
 import ij.CompositeImage;
 import ij.ImagePlus;
@@ -32,6 +32,7 @@ import io.github.mianalysis.mia.module.Modules;
 import io.github.mianalysis.mia.object.Workspace;
 import io.github.mianalysis.mia.object.image.Image;
 import io.github.mianalysis.mia.object.image.ImageFactory;
+import io.github.mianalysis.mia.object.image.renderer.OverlayToggleKeyListener;
 import io.github.mianalysis.mia.object.parameters.BooleanP;
 import io.github.mianalysis.mia.object.parameters.ChoiceP;
 import io.github.mianalysis.mia.object.parameters.InputImageP;
@@ -59,7 +60,7 @@ import io.github.mianalysis.mia.process.string.CommaSeparatedStringInterpreter;
 public class ExtractSubstack extends Module implements ActionListener {
 
 	/**
-	* 
+	*
 	*/
     public static final String INPUT_SEPARATOR = "Image input/output";
 
@@ -75,7 +76,7 @@ public class ExtractSubstack extends Module implements ActionListener {
 
 
 	/**
-	* 
+	*
 	*/
     public static final String RANGE_SEPARATOR = "Dimension ranges";
 
@@ -313,8 +314,9 @@ public class ExtractSubstack extends Module implements ActionListener {
         switch (selectionMode) {
             case SelectionModes.MANUAL:
                 // Displaying the image and control panel
-                ImagePlus displayImagePlus = inputImage.getImagePlus().duplicate();
-                displayImagePlus.show();
+                ImagePlus dispIpl = inputImage.getImagePlus().duplicate();
+                dispIpl.show();
+                dispIpl.getWindow().addKeyListener(new OverlayToggleKeyListener(dispIpl));
 
                 String inputChannelsRange = enableChannels ? channels : null;
                 String inputSlicesRange = enableSlices ? slices : null;
@@ -337,7 +339,7 @@ public class ExtractSubstack extends Module implements ActionListener {
 
                 frame.dispose();
                 frame = null;
-                displayImagePlus.close();
+                dispIpl.close();
 
                 break;
         }
@@ -346,7 +348,7 @@ public class ExtractSubstack extends Module implements ActionListener {
         if (outputImage == null) return Status.FAIL;
 
         workspace.addImage(outputImage);
-        
+
         // If selected, displaying the image
         if (showOutput)
             outputImage.show();
@@ -412,8 +414,8 @@ return null;
     }
 
     @Override
-    public ObjMetadataRefs updateAndGetObjectMetadataRefs() {  
-	return null; 
+    public ObjMetadataRefs updateAndGetObjectMetadataRefs() {
+	return null;
     }
 
     @Override

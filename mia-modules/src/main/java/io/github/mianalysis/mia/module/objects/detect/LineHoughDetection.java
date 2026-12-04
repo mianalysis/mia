@@ -23,6 +23,7 @@ import io.github.mianalysis.mia.object.coordinates.volume.SpatCal;
 import io.github.mianalysis.mia.object.coordinates.volume.VolumeType;
 import io.github.mianalysis.mia.object.image.Image;
 import io.github.mianalysis.mia.object.image.ImageFactory;
+import io.github.mianalysis.mia.object.image.renderer.OverlayToggleKeyListener;
 import io.github.mianalysis.mia.object.measurements.Measurement;
 import io.github.mianalysis.mia.object.parameters.Parameters;
 import io.github.mianalysis.mia.object.parameters.SeparatorP;
@@ -50,7 +51,7 @@ import io.github.mianalysis.mia.process.imagej.IntensityMinMax;
 public class LineHoughDetection extends AbstractHoughDetection {
 
     /**
-    * 
+    *
     */
     public static final String RANGE_SEPARATOR = "Parameter ranges";
     public static final String THETA_RANGE = "Angle range (degs)";
@@ -152,6 +153,7 @@ public class LineHoughDetection extends AbstractHoughDetection {
                             IntensityMinMax.run(showIpl, true);
                             showIpl.setTitle("Accumulator");
                             showIpl.show();
+                            showIpl.getWindow().addKeyListener(new OverlayToggleKeyListener(showIpl));
                         }
                     }
 
@@ -243,7 +245,7 @@ public class LineHoughDetection extends AbstractHoughDetection {
 
     @Override
     public ObjMeasurementRefs updateAndGetObjectMeasurementRefs() {
-        
+
         Workspace workspace = null;
         ObjMeasurementRefs returnedRefs = super.updateAndGetObjectMeasurementRefs();
 

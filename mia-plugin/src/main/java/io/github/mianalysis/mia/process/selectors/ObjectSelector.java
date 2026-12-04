@@ -77,6 +77,7 @@ import ij.io.RoiEncoder;
 import ij.plugin.Duplicator;
 import ij.process.BinaryInterpolator;
 import io.github.mianalysis.mia.MIA;
+import io.github.mianalysis.mia.object.image.renderer.OverlayToggleKeyListener;
 import io.github.mianalysis.mia.gui.parametercontrols.WiderDropDownCombo;
 import io.github.mianalysis.mia.module.images.transform.ExtractSubstack;
 import io.github.mianalysis.mia.module.objects.detect.extensions.ManualExtension;
@@ -299,6 +300,7 @@ public class ObjectSelector implements ActionListener, KeyListener, MouseListene
     public void setImageVisible(boolean visible) {
         if (visible) {
             displayIpl.show();
+            displayIpl.getWindow().addKeyListener(new OverlayToggleKeyListener(displayIpl));
 
             displayIpl.getWindow().getCanvas().addMouseListener(this);
 
@@ -977,7 +979,7 @@ public class ObjectSelector implements ActionListener, KeyListener, MouseListene
         ArrayList<ObjRoi> currentRois = rois.get(ID);
         if (currentRois == null)
             currentRois = new ArrayList<>();
-        
+
         // If there's already a ROI in this image with the same ID, combine them
         ListIterator<ObjRoi> iterator = currentRois.listIterator();
 
@@ -997,8 +999,8 @@ public class ObjectSelector implements ActionListener, KeyListener, MouseListene
         rois.put(ID, currentRois);
 
         maxID = Math.max(maxID, ID);
-        
-        addObjectToList(objRoi, ID);       
+
+        addObjectToList(objRoi, ID);
         updateOverlay();
 
     }

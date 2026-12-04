@@ -32,6 +32,9 @@ import io.github.mianalysis.mia.object.Workspace;
 import io.github.mianalysis.mia.object.coordinates.Point;
 import io.github.mianalysis.mia.object.coordinates.volume.VolumeType;
 import io.github.mianalysis.mia.object.image.Image;
+import io.github.mianalysis.mia.object.image.renderer.OverlayToggleKeyListener;
+import io.github.mianalysis.mia.object.imagej.LUTs;
+import io.github.mianalysis.mia.object.measurements.Measurement;
 import io.github.mianalysis.mia.object.parameters.BooleanP;
 import io.github.mianalysis.mia.object.parameters.ChoiceP;
 import io.github.mianalysis.mia.object.parameters.InputObjectsP;
@@ -50,8 +53,6 @@ import io.github.mianalysis.mia.object.refs.collections.ParentChildRefs;
 import io.github.mianalysis.mia.object.refs.collections.PartnerRefs;
 import io.github.mianalysis.mia.object.system.Status;
 import io.github.mianalysis.mia.process.ColourFactory;
-import io.github.mianalysis.mia.object.imagej.LUTs;
-import io.github.mianalysis.mia.object.measurements.Measurement;
 import io.github.mianalysis.mia.process.math.Indexer;
 
 /**
@@ -65,7 +66,7 @@ import io.github.mianalysis.mia.process.math.Indexer;
 public class TrackObjects extends Module {
 
 	/**
-	* 
+	*
 	*/
     public static final String INPUT_SEPARATOR = "Object input/output";
 
@@ -81,7 +82,7 @@ public class TrackObjects extends Module {
 
 
 	/**
-	* 
+	*
 	*/
     public static final String SPATIAL_SEPARATOR = "Spatial cost";
 
@@ -98,7 +99,7 @@ public class TrackObjects extends Module {
 
 
 	/**
-	* 
+	*
 	*/
     public static final String TEMPORAL_SEPARATOR = "Temporal cost";
 
@@ -124,7 +125,7 @@ public class TrackObjects extends Module {
 
 
 	/**
-	* 
+	*
 	*/
     public static final String VOLUME_SEPARATOR = "Volume cost";
     public static final String USE_VOLUME = "Use volume (minimise volume change)";
@@ -137,7 +138,7 @@ public class TrackObjects extends Module {
 
 
 	/**
-	* 
+	*
 	*/
     public static final String DIRECTION_SEPARATOR = "Direction cost";
 
@@ -147,7 +148,7 @@ public class TrackObjects extends Module {
     public static final String DIRECTION_WEIGHTING_MODE = "Direction weighting mode";
 
 	/**
-	* 
+	*
 	*/
     public static final String ORIENTATION_RANGE_MODE = "Orientation range mode";
 
@@ -168,12 +169,12 @@ public class TrackObjects extends Module {
 
 
 	/**
-	* 
+	*
 	*/
     public static final String MEASUREMENT_SEPARATOR = "Measurement cost";
 
     /**
-	* 
+	*
 	*/
     public static final String USE_MEASUREMENT = "Use measurement (minimise change)";
 
@@ -529,11 +530,11 @@ public class TrackObjects extends Module {
     public static void linkObjects(Obj prevObj, Obj currObj, Objs trackObjects) {
         // Getting the track object from the previous-frame object
         Obj track = prevObj.getParent(trackObjects.getName());
-        
+
         // If the previous object hasn't already got a track, create one
         if (track == null)
             track = createNewTrack(prevObj,trackObjects);
-        
+
         // Setting relationship between the current object and track
         track.addChild(currObj);
         currObj.addParent(track);
@@ -548,7 +549,7 @@ public class TrackObjects extends Module {
 
     }
 
-    public static Obj createNewTrack(Obj currObj, Objs trackObjects) {        
+    public static Obj createNewTrack(Obj currObj, Objs trackObjects) {
         // Creating a new track object
         Obj track = trackObjects.createAndAddNewObject(VolumeType.POINTLIST);
 
@@ -572,6 +573,7 @@ public class TrackObjects extends Module {
         ipl.setLut(LUTs.Random(true));
         ipl.updateChannelAndDraw();
         ipl.show();
+        ipl.getWindow().addKeyListener(new OverlayToggleKeyListener(ipl));
 
     }
 
@@ -625,8 +627,8 @@ public class TrackObjects extends Module {
         // Finding the spatial and frame frame limits of all objects in the inputObjects
         // set
         int[][] spatialLimits = inputObjects.getSpatialLimits();
-        int[] frameLimits = inputObjects.getTemporalLimits();     
-            
+        int[] frameLimits = inputObjects.getTemporalLimits();
+
         for (int t2 = frameLimits[0] + 1; t2 <= frameLimits[1]; t2++) {
             writeProgressStatus(t2 + 1, frameLimits[1] + 1, "frames");
 
@@ -640,7 +642,7 @@ public class TrackObjects extends Module {
                         // Creating new tracks for current objects that have no chance of being linked
                         // in other frames
                         for (int curr = 0; curr < nPObjects[1].size(); curr++)
-                            createNewTrack(nPObjects[1].get(curr), trackObjects);         
+                            createNewTrack(nPObjects[1].get(curr), trackObjects);
 
                         break;
                     }
@@ -678,7 +680,7 @@ public class TrackObjects extends Module {
         // Create a new track for any objects that still don't have one (mostly those that appear only for one frame)
         for (Obj inputObject:inputObjects.values())
             if (inputObject.getParent(trackObjectsName) == null)
-                createNewTrack(inputObject, trackObjects);        
+                createNewTrack(inputObject, trackObjects);
 
         // If selected, showing an overlay of the tracked objects
         if (showOutput)
@@ -823,8 +825,8 @@ public class TrackObjects extends Module {
     }
 
     @Override
-    public ObjMetadataRefs updateAndGetObjectMetadataRefs() {  
-	return null; 
+    public ObjMetadataRefs updateAndGetObjectMetadataRefs() {
+	return null;
     }
 
     @Override

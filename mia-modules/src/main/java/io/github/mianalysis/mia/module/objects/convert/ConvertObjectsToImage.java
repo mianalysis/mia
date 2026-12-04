@@ -19,6 +19,8 @@ import io.github.mianalysis.mia.module.visualise.overlays.AddAllObjectPoints;
 import io.github.mianalysis.mia.object.Objs;
 import io.github.mianalysis.mia.object.Workspace;
 import io.github.mianalysis.mia.object.image.Image;
+import io.github.mianalysis.mia.object.image.renderer.OverlayToggleKeyListener;
+import io.github.mianalysis.mia.object.imagej.LUTs;
 import io.github.mianalysis.mia.object.parameters.ChildObjectsP;
 import io.github.mianalysis.mia.object.parameters.ChoiceP;
 import io.github.mianalysis.mia.object.parameters.InputObjectsP;
@@ -38,7 +40,6 @@ import io.github.mianalysis.mia.object.refs.collections.PartnerRefs;
 import io.github.mianalysis.mia.object.system.Status;
 import io.github.mianalysis.mia.process.ColourFactory;
 import io.github.mianalysis.mia.process.imagej.IntensityMinMax;
-import io.github.mianalysis.mia.object.imagej.LUTs;
 
 /**
  * Created by sc13967 on 04/05/2017.
@@ -59,7 +60,7 @@ import io.github.mianalysis.mia.object.imagej.LUTs;
 public class ConvertObjectsToImage extends Module {
 
   /**
-  * 
+  *
   */
   public static final String INPUT_SEPARATOR = "Object input/image output";
 
@@ -78,7 +79,7 @@ public class ConvertObjectsToImage extends Module {
   public static final String OUTPUT_IMAGE = "Output image";
 
   /**
-  * 
+  *
   */
   public static final String RENDERING_SEPARATOR = "Rendering controls";
 
@@ -329,6 +330,7 @@ public class ConvertObjectsToImage extends Module {
       dispIpl.setPosition(1, 1, 1);
       dispIpl.updateChannelAndDraw();
       dispIpl.show();
+      dispIpl.getWindow().addKeyListener(new OverlayToggleKeyListener(dispIpl));
 
     }
 

@@ -16,7 +16,6 @@ import ij.process.ImageProcessor;
 import io.github.mianalysis.mia.MIA;
 import io.github.mianalysis.mia.module.Categories;
 import io.github.mianalysis.mia.module.Category;
-import io.github.mianalysis.mia.module.Module;
 import io.github.mianalysis.mia.module.Modules;
 import io.github.mianalysis.mia.module.images.configure.SetLookupTable;
 import io.github.mianalysis.mia.module.images.transform.ConcatenateStacks2;
@@ -36,6 +35,7 @@ import io.github.mianalysis.mia.object.coordinates.volume.VolumeType;
 import io.github.mianalysis.mia.object.image.Image;
 import io.github.mianalysis.mia.object.image.ImageFactory;
 import io.github.mianalysis.mia.object.image.ImagePlusImage;
+import io.github.mianalysis.mia.object.image.renderer.OverlayToggleKeyListener;
 import io.github.mianalysis.mia.object.parameters.BooleanP;
 import io.github.mianalysis.mia.object.parameters.ChoiceP;
 import io.github.mianalysis.mia.object.parameters.InputImageP;
@@ -294,7 +294,9 @@ public abstract class AbstractRegistration<T extends RealType<T> & NativeType<T>
                     AddObjectCentroid.PointTypes.DOT, false);
         }
 
-        showIpl.duplicate().show();
+        ImagePlus dispIpl = showIpl.duplicate();
+        dispIpl.show();
+        dispIpl.getWindow().addKeyListener(new OverlayToggleKeyListener(dispIpl));
 
     }
 

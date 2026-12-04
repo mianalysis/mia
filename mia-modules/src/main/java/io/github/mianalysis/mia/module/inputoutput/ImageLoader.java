@@ -36,6 +36,7 @@ import io.github.mianalysis.mia.object.Objs;
 import io.github.mianalysis.mia.object.Workspace;
 import io.github.mianalysis.mia.object.image.Image;
 import io.github.mianalysis.mia.object.image.ImageFactory;
+import io.github.mianalysis.mia.object.image.renderer.OverlayToggleKeyListener;
 import io.github.mianalysis.mia.object.measurements.Measurement;
 import io.github.mianalysis.mia.object.metadata.CV7000FilenameExtractor;
 import io.github.mianalysis.mia.object.metadata.IncuCyteShortFilenameExtractor;
@@ -99,7 +100,7 @@ import ome.xml.model.primitives.Color;
 public class ImageLoader<T extends RealType<T> & NativeType<T>> extends Module {
 
     /**
-    * 
+    *
     */
     public static final String LOADER_SEPARATOR = "Core image loading controls";
 
@@ -234,7 +235,7 @@ public class ImageLoader<T extends RealType<T> & NativeType<T>> extends Module {
     public static final String SERIES_NUMBER = "Series number";
 
     /**
-    * 
+    *
     */
     public static final String RANGE_SEPARATOR = "Dimension ranges";
 
@@ -266,7 +267,7 @@ public class ImageLoader<T extends RealType<T> & NativeType<T>> extends Module {
     public static final String FRAMES = "Frames";
 
     /**
-    * 
+    *
     */
     public static final String CROP_SEPARATOR = "Image cropping";
 
@@ -317,7 +318,7 @@ public class ImageLoader<T extends RealType<T> & NativeType<T>> extends Module {
     public static final String OBJECTS_FOR_LIMITS = "Objects for limits";
 
     /**
-    * 
+    *
     */
     public static final String SCALE_SEPARATOR = "Image scaling";
 
@@ -378,7 +379,7 @@ public class ImageLoader<T extends RealType<T> & NativeType<T>> extends Module {
     public static final String PAD_INTENSITY_MODE = "Pad intensity mode";
 
     /**
-    * 
+    *
     */
     public static final String CALIBRATION_SEPARATOR = "Spatial and intensity calibration";
 
@@ -560,6 +561,7 @@ public class ImageLoader<T extends RealType<T> & NativeType<T>> extends Module {
         // Displaying the image
         ImagePlus referenceIpl = referenceImage.getImagePlus().duplicate();
         referenceIpl.show();
+        referenceIpl.getWindow().addKeyListener(new OverlayToggleKeyListener(referenceIpl));
 
         // Asking the user to draw a rectangular ROI
         IJ.runMacro("waitForUser(getArgument())", "Click \"OK\" once ROI selected");
@@ -1179,7 +1181,7 @@ public class ImageLoader<T extends RealType<T> & NativeType<T>> extends Module {
             i++;
 
             writeProgressStatus(i, count, "slices");
-            
+
         }
 
         outputIpl.setPosition(1);
