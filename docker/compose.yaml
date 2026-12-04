@@ -1,0 +1,27 @@
+services:
+  mia:
+    image: ghcr.io/mianalysis/mia:1.8.5
+    container_name: mia
+    shm_size: 1gb
+    volumes:
+      - mia-config:/config
+    expose:
+      - "3000"
+    restart: unless-stopped
+
+  caddy:
+    image: caddy:2
+    container_name: mia-caddy
+    ports:
+      - "127.0.0.1:80:80"
+      - "127.0.0.1:443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile
+      - caddy-data:/data
+      - caddy-config:/config
+    restart: unless-stopped
+
+volumes:
+  mia-config:
+  caddy-data:
+  caddy-config:
