@@ -12,7 +12,7 @@ public class FitSnakeDependency extends Dependency {
 
     @Override
     public String getClassName() {
-        return "ABSnake.SnakeConfig";
+        return "SnakeConfig";
     }
 
     @Override
