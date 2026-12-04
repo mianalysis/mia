@@ -52,7 +52,7 @@ import io.github.mianalysis.mia.process.math.CumStat;
 public class ConvertImageToObjects extends Module {
 
   /**
-  * 
+  *
   */
   public static final String INPUT_SEPARATOR = "Image input";
 
@@ -66,7 +66,7 @@ public class ConvertImageToObjects extends Module {
   public static final String INPUT_IMAGE = "Input image";
 
   /**
-  * 
+  *
   */
   public static final String OUTPUT_SEPARATOR = "Object output";
 
@@ -145,7 +145,7 @@ public class ConvertImageToObjects extends Module {
 
     for (Obj inputObject : inputObjects.values()) {
       // Taking parent ID as the largest intensity within the object
-      CumStat cs = MeasureObjectIntensity.measureIntensity(inputObject, image, false, false);
+      CumStat cs = MeasureObjectIntensity.measureIntensity(inputObject, image, false, false, false);
       int ID = (int) Math.round(cs.getMax());
 
       // Getting corresponding parent object
