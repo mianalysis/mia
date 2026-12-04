@@ -9,7 +9,6 @@ import org.scijava.plugin.Plugin;
 
 import com.drew.lang.annotations.Nullable;
 
-import java.awt.image.BufferedImage;
 import ij.ImagePlus;
 import ij.ImageStack;
 import ij.Prefs;
@@ -46,7 +45,7 @@ import mpicbg.ij.clahe.Flat;
 public class ApplyCLAHE extends Module {
 
 	/**
-	* 
+	*
 	*/
     public static final String INPUT_SEPARATOR = "Image input/output";
 
@@ -67,7 +66,7 @@ public class ApplyCLAHE extends Module {
 
 
 	/**
-	* 
+	*
 	*/
     public static final String CLAHE_SEPARATOR = "CLAHE controls";
 
@@ -104,7 +103,7 @@ public class ApplyCLAHE extends Module {
 
 
 	/**
-	* 
+	*
 	*/
     public static final String EXECUTION_SEPARATOR = "Execution controls";
 
@@ -286,8 +285,8 @@ public class ApplyCLAHE extends Module {
     }
 
     @Override
-    public ObjMetadataRefs updateAndGetObjectMetadataRefs() {  
-	return null; 
+    public ObjMetadataRefs updateAndGetObjectMetadataRefs() {
+	return null;
     }
 
     @Override

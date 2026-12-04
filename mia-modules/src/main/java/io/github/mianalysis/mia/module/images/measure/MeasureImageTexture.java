@@ -11,7 +11,6 @@ import io.github.mianalysis.mia.module.Module;
 import io.github.mianalysis.mia.module.Modules;
 import io.github.mianalysis.mia.object.Workspace;
 import io.github.mianalysis.mia.object.image.Image;
-import io.github.mianalysis.mia.object.image.ImageFactory;
 import io.github.mianalysis.mia.object.measurements.Measurement;
 import io.github.mianalysis.mia.object.parameters.BooleanP;
 import io.github.mianalysis.mia.object.parameters.InputImageP;
@@ -39,7 +38,7 @@ import io.github.mianalysis.mia.process.analysis.TextureCalculator;
 public class MeasureImageTexture extends Module {
 
 	/**
-	* 
+	*
 	*/
     public static final String INPUT_SEPARATOR = "Image input";
 
@@ -50,7 +49,7 @@ public class MeasureImageTexture extends Module {
 
 
 	/**
-	* 
+	*
 	*/
     public static final String TEXTURE_SEPARATOR = "Texture calculation";
 
@@ -171,7 +170,6 @@ public class MeasureImageTexture extends Module {
 
     @Override
     public Parameters updateAndGetParameters() {
-Workspace workspace = null;
         return parameters;
     }
 
@@ -208,8 +206,8 @@ return null;
     }
 
     @Override
-    public ObjMetadataRefs updateAndGetObjectMetadataRefs() {  
-	return null; 
+    public ObjMetadataRefs updateAndGetObjectMetadataRefs() {
+	return null;
     }
 
     @Override

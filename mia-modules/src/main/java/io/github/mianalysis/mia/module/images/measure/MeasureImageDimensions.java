@@ -11,7 +11,6 @@ import io.github.mianalysis.mia.module.Modules;
 import io.github.mianalysis.mia.module.core.InputControl;
 import io.github.mianalysis.mia.object.Workspace;
 import io.github.mianalysis.mia.object.image.Image;
-import io.github.mianalysis.mia.object.image.ImageFactory;
 import io.github.mianalysis.mia.object.measurements.Measurement;
 import io.github.mianalysis.mia.object.parameters.InputImageP;
 import io.github.mianalysis.mia.object.parameters.Parameters;
@@ -33,7 +32,7 @@ import io.github.mianalysis.mia.object.system.Status;
 public class MeasureImageDimensions extends Module {
 
 	/**
-	* 
+	*
 	*/
     public static final String INPUT_SEPARATOR = "Image input";
 
@@ -130,7 +129,6 @@ public class MeasureImageDimensions extends Module {
 
     @Override
     public Parameters updateAndGetParameters() {
-        Workspace workspace = null;
         return parameters;
     }
 
@@ -223,8 +221,8 @@ return null;
     }
 
     @Override
-    public ObjMetadataRefs updateAndGetObjectMetadataRefs() {  
-	return null; 
+    public ObjMetadataRefs updateAndGetObjectMetadataRefs() {
+	return null;
     }
 
     @Override

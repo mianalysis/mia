@@ -1,20 +1,17 @@
 package io.github.mianalysis.mia.module.images.process;
 
-import org.checkerframework.checker.units.qual.h;
 import org.scijava.Priority;
 import org.scijava.plugin.Plugin;
 
 import ij.IJ;
 import ij.ImagePlus;
 import ij.process.ImageProcessor;
-import io.github.mianalysis.mia.MIA;
 import io.github.mianalysis.mia.module.Categories;
 import io.github.mianalysis.mia.module.Category;
 import io.github.mianalysis.mia.module.Module;
 import io.github.mianalysis.mia.module.Modules;
 import io.github.mianalysis.mia.module.images.configure.SetDisplayRange;
 import io.github.mianalysis.mia.module.images.configure.SetLookupTable;
-import io.github.mianalysis.mia.module.images.transform.ExtractSubstack;
 import io.github.mianalysis.mia.object.Workspace;
 import io.github.mianalysis.mia.object.image.Image;
 import io.github.mianalysis.mia.object.image.ImageFactory;
@@ -63,7 +60,7 @@ public class CalculateArgmax extends Module {
 
     public static Image process(Image inputImage, String outputImageName) {
         ImagePlus inputIpl = inputImage.getImagePlus();
-        
+
         int width = inputIpl.getWidth();
         int height = inputIpl.getHeight();
         int nChannels = inputIpl.getNChannels();
@@ -80,7 +77,7 @@ public class CalculateArgmax extends Module {
             for (int z = 1; z <= nSlices; z++) {
                 int outputIdx = inputIpl.getStackIndex(1, z, t);
                 ImageProcessor outputIpr = outputIpl.getStack().getProcessor(outputIdx);
-                
+
                 float[][][] channels = new float[nChannels][width][height];
                 for (int c = 0; c < inputIpl.getNChannels(); c++) {
                     int inputIdx = inputIpl.getStackIndex(c+1, z, t);

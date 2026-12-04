@@ -1,8 +1,5 @@
 package io.github.mianalysis.mia.process.logging;
 
-import org.scijava.Context;
-import org.scijava.ui.UIService;
-
 import io.github.mianalysis.mia.MIA;
 
 public class BasicLogRenderer extends LogRenderer {
@@ -41,7 +38,7 @@ public class BasicLogRenderer extends LogRenderer {
         try {
             // Context context = (Context) ij.IJ.runPlugIn("org.scijava.Context", "");
             // UIService uiService = (UIService) context.getService(UIService.class);
-            
+
             MIA.getUIService().getDefaultUI().getConsolePane().show();
         } catch (Exception e) {
             // Don't worry if this fails. The message should still have been displayed (the

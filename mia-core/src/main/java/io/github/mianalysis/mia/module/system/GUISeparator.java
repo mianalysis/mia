@@ -30,7 +30,7 @@ import io.github.mianalysis.mia.object.system.Status;
 public class GUISeparator extends Module {
 
 	/**
-	* 
+	*
 	*/
     public static final String VISIBILITY_SEPARATOR = "Separator visibility";
 
@@ -132,7 +132,7 @@ public class GUISeparator extends Module {
     @Override
     public String getDescription() {
         return "GUI separators break the module list into sections, where all modules are considered to be in the \"section\" corresponding to the separator above them in the module list.  All modules contained within these sections can be enabled/disabled <i>en masse</i> by enabling/disabling their associated separator.  In processing view, the separator can be shown as a blue line, while in editing view it appears as a normal module entry albeit with blue text.  In both views it's possible to hide/show the contents of a separator section using the blue arrows.<br><br>"
-        
+
         +"Separators are intended to break analyses into logical groups, thus making workflow organisation easier and tidier.";
     }
 
@@ -149,12 +149,11 @@ public class GUISeparator extends Module {
         parameters.add(new BooleanP(EXPANDED_EDITING, this, true));
 
         addParameterDescriptions();
-        
+
     }
 
     @Override
     public Parameters updateAndGetParameters() {
-Workspace workspace = null;
         return parameters;
     }
 
@@ -169,8 +168,8 @@ return null;
     }
 
     @Override
-    public ObjMetadataRefs updateAndGetObjectMetadataRefs() {  
-	return null; 
+    public ObjMetadataRefs updateAndGetObjectMetadataRefs() {
+	return null;
     }
 
     @Override

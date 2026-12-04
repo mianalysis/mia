@@ -3,19 +3,19 @@
  *
  * Source code downloaded from https://archive.md/l3Un5#selection-571.0-587.218 on 3rd November 2021.
  *
- * - This software is Copyright (C) 2008 Glenn Hudson released under Gnu Public License (GPL). Under 
- *   GPL you are free to use, modify, and redistribute the software. Please acknowledge Glenn Hudson 
- *   and Matt Duckham as the source of this software if you do use or adapt the code in further research 
+ * - This software is Copyright (C) 2008 Glenn Hudson released under Gnu Public License (GPL). Under
+ *   GPL you are free to use, modify, and redistribute the software. Please acknowledge Glenn Hudson
+ *   and Matt Duckham as the source of this software if you do use or adapt the code in further research
  *   or other work. For full details of GPL see http://www.gnu.org/licenses/gpl-3.0.txt.
  * - This software comes with no warranty of any kind, expressed or implied.
- * 
+ *
  * A paper with full details of the characteristic hulls algorithm is published in Pattern Recognition.
  * Duckham, M., Kulik, L., Worboys, M.F., Galton, A. (2008) Efficient generation of simple polygons for
  * characterizing the shape of a set of points in the plane. Pattern Recognition v41, 3224-3236
  *
- * The software was developed by Glenn Hudson while working with me as an RA. The characteristic shapes 
+ * The software was developed by Glenn Hudson while working with me as an RA. The characteristic shapes
  * algorithm is collaborative work between Matt Duckham, Lars Kulik, Antony Galton, and Mike Worboys.
- * 
+ *
  */
 
 package signalprocesser.shared;
@@ -27,26 +27,26 @@ import java.util.Iterator;
 import java.util.Vector;
 
 public class Reflect {
-    
+
     /* ****************************************************** */
     // Constants
-    
+
     // you don't need to clone any more than about 6 depth for any dataobject
     // so I wouldn't suggest increasing this value by much.
-    
+
     private static final int DEPTH_LIMIT = 16;
-    
-    
+
+
     /* ****************************************************** */
     // General Commands
-    
+
     public static Integer getinteger( Object obj , String fieldname) {
         return (Integer) getobject( obj , fieldname );
     }
     public static String getstring( Object obj , String fieldname) {
         return (String) getobject( obj , fieldname );
     }
-    
+
     public static Object getobject( Object obj , String fieldname) {
         try {
             return getfield( obj , fieldname ).get( obj );
@@ -54,7 +54,7 @@ public class Reflect {
             throw new RuntimeException("IllegalAccessException: " + e.getMessage());
         }
     }
-    
+
     public static void setinteger( Object obj , String fieldname , Object value) {
         try {
             getfield( obj , fieldname ).set( obj , value );
@@ -62,19 +62,19 @@ public class Reflect {
             throw new RuntimeException("IllegalAccessException: " + e.getMessage());
         }
     }
-    
-    
+
+
     /* ****************************************************** */
     // More General Commands
-    
+
     public static void migrateobj( Object obj ,  Class template , Object newobj ) {
         translate( obj , template , newobj );
     }
 
-    
+
     /* ****************************************************** */
     // Get Field
-    
+
     public static Field getfield( Object obj , String fieldname) {
         try {
             Class objclass = obj.getClass();
@@ -83,32 +83,32 @@ public class Reflect {
                 try {
                     tmpfield = objclass.getDeclaredField( fieldname );
                     break;
-                } catch ( NoSuchFieldException _e ) { 
+                } catch ( NoSuchFieldException _e ) {
 
                     // TODO Log an error message, or do some other action.
-                    
+
                 }
                 objclass=objclass.getSuperclass();
             } while ( objclass != null );
             if ( tmpfield==null ) throw new NoSuchFieldException(fieldname);
-            
+
             // Because probably protected or private
             tmpfield.setAccessible(true);
-            
+
             return tmpfield;
         } catch ( NoSuchFieldException e ) {
             throw new RuntimeException("NoSuchFieldException: " + e.getMessage());
         }
     }
-    
-    
+
+
     /* ****************************************************** */
     // Set Field
-    
+
     public static void setfield( Object obj , String field , Object obj2 , String field2 ) {
         setfield( obj , field , getobject( obj2 , field2 ) );
     }
-    
+
     public static void setfield( Object obj , String fieldname , Object value ) {
         try {
             Class currclass = obj.getClass();
@@ -117,15 +117,15 @@ public class Reflect {
                 try {
                     myfield = currclass.getDeclaredField( fieldname );
                     break;
-                } catch ( NoSuchFieldException _e ) { 
+                } catch ( NoSuchFieldException _e ) {
 
-                    // TODO Log error message, or do some other action.    
+                    // TODO Log error message, or do some other action.
                 }
-                
+
                 currclass=currclass.getSuperclass();
             } while ( currclass != null );
             if ( myfield==null ) throw new NoSuchFieldException(fieldname);
-            
+
             myfield.setAccessible(true);
             myfield.set( obj , value );
             myfield.setAccessible(false);
@@ -135,12 +135,12 @@ public class Reflect {
             throw new RuntimeException("NoSuchFieldException: " + e.getMessage());
         }
     }
-    
-    
+
+
     /* ****************************************************** */
     // Translate : copy everything from one object to another
     //             using the template of fields provided.
-    
+
     private static void translate( Object previous , Class template , Object newobject ) {
         if ( previous==null ) return;
         if ( newobject==null ) {
@@ -150,20 +150,20 @@ public class Reflect {
             Class tmplclass = template;
             do {
                 Field[] tmplfields = tmplclass.getDeclaredFields();
-                
+
                 for ( int x=0 ; x < tmplfields.length ; x++ ) {
                     Field field = tmplfields[x];
-                    
+
                     // Determine whether this field should be edited
                     if ( isEditable(field)==false ) continue;
-                    
+
                     // Otherwise, set the field
                     field.setAccessible(true);
-                    
+
                     String name  = field.getName();
                     Object value = field.get(previous);
                     setfield( newobject , name , value );
-                    
+
                     field.setAccessible(false);
                 }
                 tmplclass=tmplclass.getSuperclass();
@@ -172,44 +172,44 @@ public class Reflect {
             throw new RuntimeException("IllegalAccessException: " + e.getMessage());
         }
     }
-    
-    
+
+
     /* ****************************************************** */
     // Deep Clone an object and all the objects within it
-    
+
     public static Object cloneObject( Object obj ) {
         return cloneObject( obj , 0 , DEPTH_LIMIT );
     }
-    
+
     public static Object cloneObject( Object obj , int maxdepth ) {
         return cloneObject( obj , 0 , maxdepth );
     }
-    
+
     private static Object cloneObject( Object obj , int count , int maxdepth) {
         if ( obj==null ) return null;
         if ( maxdepth>0 && count>=maxdepth ) {
             throw new RuntimeException("Depth cloning limit of " + maxdepth + " reached; clone failed");
         }
-        
+
         try {
             Object newobj = newInstance( obj );
-            
+
             Class objclass = obj.getClass();
             do {
                 Field[] objfields = objclass.getDeclaredFields();
-                
+
                 for ( int x=0 ; x < objfields.length ; x++ ) {
                     Field field = objfields[x];
-                    
+
                     // Determine whether this field should be edited
                     if ( isEditable(field)==false ) continue;
-                    
+
                     // Otherwise, set the field
                     field.setAccessible(true);
-                    
+
                     String name  = field.getName();
                     Object value = field.get(obj);
-                    
+
                     if ( value!=null ) {
                 	if ( value instanceof Number || value instanceof String ) {
                 		// do nothing
@@ -220,12 +220,12 @@ public class Reflect {
                         }
                     }
                     setfield( newobj , name , value );
-                    
+
                     field.setAccessible(false);
                 }
                 objclass=objclass.getSuperclass();
             } while ( objclass != null );
-            
+
             return newobj;
         } catch ( InstantiationException e ) {
             throw new RuntimeException("InstantiationException: " + e.getMessage());
@@ -240,23 +240,23 @@ public class Reflect {
     public static Vector cloneVector( Vector oldcollection, int maxdepth ) {
         return (Vector) cloneCollection( oldcollection , 0 , maxdepth );
     }
-    
+
     public static Collection cloneCollection( Collection oldcollection ) {
         return cloneCollection( oldcollection , 0 , DEPTH_LIMIT );
     }
     public static Collection cloneCollection( Collection oldcollection, int maxdepth ) {
         return cloneCollection( oldcollection , 0 , maxdepth );
     }
-    
+
     private static Collection cloneCollection( Collection oldcollection , int count , int maxdepth ) {
         if ( oldcollection==null ) return null;
         if ( maxdepth>0 && count>=maxdepth ) {
             throw new RuntimeException("Depth cloning limit of " + maxdepth + " reached; clone failed");
         }
-        
+
         try {
             Collection newcollection;
-            
+
             // You can't use the instanceof operator in this case;
             //  because there are many OJB classes that extend Vector.
             if ( oldcollection.getClass() == Vector.class ) {
@@ -265,11 +265,11 @@ public class Reflect {
             } else {
                 newcollection = (Collection) newInstance( oldcollection );
             }
-            
+
             Iterator iter = oldcollection.iterator();
             while ( iter.hasNext() ) {
                 Object vobj = iter.next();
-                
+
                 if ( vobj instanceof Number || vobj instanceof String ) {
                     // do nothing; leave the object as is
                 } else if ( vobj instanceof Collection ) {
@@ -277,10 +277,10 @@ public class Reflect {
                 } else {
                     vobj = cloneObject( vobj , count+1 , maxdepth );
                 }
-                
+
                 newcollection.add( vobj );
             }
-            
+
             // Return the cloned collection
             return newcollection;
         } catch ( InstantiationException e ) {
@@ -289,12 +289,12 @@ public class Reflect {
             throw new RuntimeException("IllegalAccessException: " + e.getMessage());
         }
     }
-    
-    
+
+
     /* ****************************************************** */
     // Determines whether the field should be copied or not; also returns that static variables
     //  are not editable - though in our case we don't want to edit them so we return false.
-    
+
     private static boolean isEditable( Field field ) {
         // Check that the field is not final or static
         int modifiers = field.getModifiers();
@@ -304,18 +304,18 @@ public class Reflect {
             return true;
         }
     }
-    
-    
+
+
     /* ****************************************************** */
     // Create a new instance of a given Class/Object
-    
+
     public static Object newInstance( Class myclass ) throws IllegalAccessException, InstantiationException {
         return myclass.newInstance();
     }
     public static Object newInstance( Object myobject ) throws IllegalAccessException, InstantiationException {
         return myobject.getClass().newInstance();
     }
-    
-    
+
+
     /* ****************************************************** */
 }

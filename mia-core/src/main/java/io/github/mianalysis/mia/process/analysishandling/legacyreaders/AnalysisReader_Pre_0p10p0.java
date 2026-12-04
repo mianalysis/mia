@@ -5,7 +5,6 @@ import java.io.ByteArrayInputStream;
 import java.io.File;
 import java.io.IOException;
 import java.lang.reflect.InvocationTargetException;
-import java.util.ArrayList;
 import java.util.List;
 
 import javax.swing.JFileChooser;
@@ -159,7 +158,7 @@ public class AnalysisReader_Pre_0p10p0 {
                 LogRenderer.setProgress(progress);
             else
                 ProgressBar.update(progress);
-            
+
         }
 
         return modules;

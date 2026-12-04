@@ -1,7 +1,6 @@
 package io.github.mianalysis.mia.module.workflow;
 
 import java.io.File;
-import java.io.IOException;
 
 import org.scijava.Priority;
 import org.scijava.plugin.Plugin;
@@ -40,9 +39,6 @@ import io.github.mianalysis.mia.object.refs.collections.PartnerRefs;
 import io.github.mianalysis.mia.object.system.Status;
 import io.github.mianalysis.mia.process.logging.LogRenderer.Level;
 import io.github.mianalysis.mia.process.system.FileTools;
-import loci.common.services.DependencyException;
-import loci.common.services.ServiceException;
-import loci.formats.FormatException;
 
 /**
  * Created by Stephen Cross on 23/11/2018.
@@ -58,7 +54,7 @@ import loci.formats.FormatException;
 public class WorkflowHandling extends Module {
 
     /**
-    * 
+    *
     */
     public static final String CONDITION_SEPARATOR = "Condition";
 
@@ -163,7 +159,7 @@ public class WorkflowHandling extends Module {
     public static final String AVAILABLE_METADATA_FIELDS = "Available metadata fields";
 
     /**
-    * 
+    *
     */
     public static final String RESULT_SEPARATOR = "Result";
 
@@ -202,7 +198,7 @@ public class WorkflowHandling extends Module {
     public static final String MESSAGE_LEVEL = "Message level";
 
     /**
-    * 
+    *
     */
     public static final String SHOW_TERMINATION_WARNING = "Show termination warning";
 
@@ -255,7 +251,7 @@ public class WorkflowHandling extends Module {
     }
 
     public interface TextFilterModes extends AbstractTextObjectFilter.FilterMethods {
-        
+
     }
 
     public interface ContinuationModes {
@@ -568,8 +564,8 @@ public class WorkflowHandling extends Module {
     }
 
     @Override
-    public ObjMetadataRefs updateAndGetObjectMetadataRefs() {  
-	return null; 
+    public ObjMetadataRefs updateAndGetObjectMetadataRefs() {
+	return null;
     }
 
     @Override

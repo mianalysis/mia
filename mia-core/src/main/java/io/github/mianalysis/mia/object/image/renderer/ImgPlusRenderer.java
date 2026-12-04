@@ -1,8 +1,5 @@
 package io.github.mianalysis.mia.object.image.renderer;
 
-import java.awt.event.KeyEvent;
-import java.awt.event.KeyListener;
-
 import ij.CompositeImage;
 import ij.ImagePlus;
 import ij.gui.Overlay;
